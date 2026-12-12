@@ -186,7 +186,7 @@ Desde el 12/12/2026 se suman dos intenciones de zona: `/servicios/tintoreria` va
 | `app/BusinessLanding.tsx`, `app/empresas/*/page.tsx` y `app/empresas/airbnb-copy.ts` | Textos de empresas. `airbnb-copy.ts` es el contenido largo de la página de Airbnb (campo `longform` de `LandingData`, mismas secciones que las páginas de servicio) |
 | `app/neighborhoods.ts` y `app/LocalLanding.tsx` | Textos de barrios y del índice de zonas |
 | `app/seo-descriptions.ts` | Meta descriptions específicas por ruta |
-| `app/ga.ts` | Ruta → parámetro `servicio` de GA4 |
+| `app/ga.ts` | Ruta → parámetro `servicio` de GA4. Tienen que estar los once barrios, `/lavanderia-mar-del-plata` y la zona sur: lo verifica `tests/content-registry.test.mjs` |
 | `app/sitemap.ts` | Fecha de última modificación por ruta (`dates`) |
 | `app/Reviews.tsx` | Reseñas reales (vacío hasta tenerlas; el bloque no se muestra) |
 
@@ -292,6 +292,7 @@ El paso a paso completo está en el skill `.claude/skills/publicar-contenido/SKI
 | Fecha | Decisión |
 |---|---|
 | 12/12/2026 | **Tanda de centro y zona sur.** La home, `/lavanderia-mar-del-plata` y `/servicios/tintoreria` nombran Gascón 2189 y "a metros del centro" en title, description y bajada. Los barrios se listan centro → sur → resto (campo `area` en `pickupZones`). Detalle en `docs/seo-2026-12.md`. |
+| 12/12/2026 | **Medición de los barrios:** faltaban en `byPath` (`app/ga.ts`) siete barrios, `/lavanderia-mar-del-plata` y la zona sur, así que sus clics a WhatsApp iban sin el parámetro `servicio`. Se completó el mapa y un test nuevo lo verifica contra `pickupZones`. |
 | 12/12/2026 | **Landing nueva `/lavanderia-zona-sur-mar-del-plata`**, con texto propio, para "lavandería zona sur mar del plata", "lavadero zona sur" y "tintorería zona sur". Agrupa Playa Grande, Stella Maris, Los Troncos y Punta Mogotes. No compite por "lavandería mar del plata". |
 | 12/12/2026 | **`/servicios/tintoreria` va por el centro:** title y H1 "Tintorería en el centro de Mar del Plata". Sigue siendo la única página de tintorería: no se crea ninguna otra para esa búsqueda. |
 | 12/12/2026 | **Title de las guías sin ` \| Aquabon`** cuando el sufijo las pasa de 60 caracteres. Se reescribieron title y description de las cuatro guías con más de 400 impresiones y CTR casi nulo (mate, jeans, destiñe, detergente); los H1 no cambiaron. |

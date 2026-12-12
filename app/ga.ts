@@ -3,11 +3,22 @@
 export const GA_ID = process.env.NODE_ENV === "production" ? process.env.NEXT_PUBLIC_GA_ID ?? "" : "";
 
 // Nombre corto del servicio para el parámetro "servicio" de los eventos, según la URL.
+// Los barrios van en el orden de pickupZones (app/site.ts). Si se suma uno, hay que sumarlo acá:
+// tests/content-registry.test.mjs lo verifica. No se importa site.ts porque este módulo entra en
+// el bundle de cliente (TrackedLink) y el mapa tiene que quedar en texto plano.
 const byPath: Record<string, string> = {
+  "/lavanderia-mar-del-plata": "lavanderia_mdp",
+  "/lavanderia-centro-mar-del-plata": "zona_centro",
+  "/lavanderia-plaza-mitre-mar-del-plata": "zona_plaza_mitre",
+  "/lavanderia-guemes-mar-del-plata": "zona_guemes",
   "/lavanderia-la-perla-mar-del-plata": "zona_la_perla",
   "/lavanderia-chauvin-mar-del-plata": "zona_chauvin",
-  "/lavanderia-guemes-mar-del-plata": "zona_guemes",
-  "/lavanderia-centro-mar-del-plata": "zona_centro",
+  "/lavanderia-playa-grande-mar-del-plata": "zona_playa_grande",
+  "/lavanderia-stella-maris-mar-del-plata": "zona_stella_maris",
+  "/lavanderia-los-troncos-mar-del-plata": "zona_los_troncos",
+  "/lavanderia-punta-mogotes-mar-del-plata": "zona_punta_mogotes",
+  "/lavanderia-constitucion-mar-del-plata": "zona_constitucion",
+  "/lavanderia-parque-luro-mar-del-plata": "zona_parque_luro",
   "/lavanderia-zona-sur-mar-del-plata": "zona_sur",
   "/servicios/valet-de-ropa": "valet",
   "/servicios/lavado-de-acolchados": "acolchados",

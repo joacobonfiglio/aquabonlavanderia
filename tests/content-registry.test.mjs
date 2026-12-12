@@ -7,7 +7,7 @@ import { existsSync, readFileSync } from "node:fs";
 
 const root = new URL("../", import.meta.url).pathname;
 const read = f => readFileSync(root + f, "utf8");
-const { services, businessLinks } = await import(root + "app/site.ts");
+const { services, businessLinks, pickupZones, SOUTH_ZONE_PATH } = await import(root + "app/site.ts");
 const { guides } = await import(root + "app/guides.ts");
 const { servicioFromPath } = await import(root + "app/ga.ts");
 const { serviceDesigns } = await import(root + "app/service-design.ts");
@@ -57,6 +57,17 @@ test("servicios: página, diseño, datos, medición, WhatsApp e imagen", () => {
     if (!imageOk(s.image)) p(`no existe la imagen public${s.image}`);
     if (!s.alt?.trim()) p("falta el alt");
     for (const gs of serviceDesigns[sl]?.guides ?? []) if (!guideSlugs.has(gs)) p(`guía relacionada inexistente: ${gs}`);
+  }
+  assert.deepEqual(problems, []);
+});
+
+test("barrios y zonas: página y medición", () => {
+  const problems = [];
+  const paths = [...pickupZones.map(z => `/${z.slug}`), "/lavanderia-mar-del-plata", SOUTH_ZONE_PATH];
+  for (const href of paths) {
+    const p = msg => problems.push(`${href}: ${msg}`);
+    if (!existsSync(root + `app${href}/page.tsx`)) p(`falta app${href}/page.tsx`);
+    if (!servicioFromPath(href)) p("falta en byPath de app/ga.ts (parámetro servicio de GA4)");
   }
   assert.deepEqual(problems, []);
 });
