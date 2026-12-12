@@ -18,9 +18,12 @@ const faqs=[
   {question:"¿El vinagre fija el color del jean?",answer:"No lo tomes como regla general. Los jeans modernos usan tintes y acabados distintos; una receta casera puede alterar color, accesorios o fibras. Seguí la etiqueta y usá un detergente compatible con ropa oscura."}
 ];
 
+// Plan SEO del 12/12/2026: title y description reescritos para ganar CTR (la guía estaba en
+// posición 7 a 11 con clics casi nulos). El H1 no cambia. Excepción autorizada a la regla del
+// " | Aquabon" al final: con el sufijo, estos titles pasan los 60 caracteres.
 export const metadata:Metadata={
-  title:"Cómo lavar jeans sin perder color | Aquabon",
-  description:"Cómo lavar jeans azules o negros sin perder color: del revés, con poca fricción y secado adecuado. Guía de Aquabon en Mar del Plata.",
+  title:"Cómo lavar jeans para que no pierdan color ni destiñan",
+  description:"Del revés, agua fría y poco centrifugado: los errores que apagan el color del jean y qué hacer con un jean oscuro nuevo antes del primer lavado.",
   alternates:{canonical:path},
   openGraph:{title,description,type:"article",locale:"es_AR",url:path,publishedTime:"2026-10-10",images:[{url:illustration.image,width:1400,height:788,alt: illustration.alt}]}
 };
@@ -64,6 +67,7 @@ export default function Page(){
       <article><strong>Con roturas o apliques</strong><p>La fricción puede agrandar zonas gastadas o enganchar piezas. Un ciclo suave no corrige una construcción incompatible con máquina.</p></article>
     </div>
     <p>No presupongas que todo denim encoge igual. Si te preocupa el calce, ampliá con la guía sobre <Link href="/blog/como-evitar-que-la-ropa-se-encoja">cómo evitar que la ropa se encoja</Link>.</p>
+    <p>Con un jean negro que ya quedó gris o azulado desparejo, el lavado no vuelve atrás: si ya perdió el color, se puede teñir. En el <Link href="/servicios/tenido-de-prendas">teñido de prendas en Mar del Plata</Link> revisamos la fibra y el tono actual y te decimos qué resultado es razonable esperar.</p>
 
     <h2 id="sol-y-humedad">En Mar del Plata: sol fuerte afuera, humedad adentro</h2>
     <p>Acá el secado del denim tiene dos trampas opuestas. En verano, colgar el jean al sol directo sobre una terraza o un balcón decolora la cara expuesta y deja una diferencia de tono entre el frente y la espalda. Secalo a la sombra y del revés.</p>

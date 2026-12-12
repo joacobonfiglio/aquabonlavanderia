@@ -12,7 +12,7 @@ const path="/blog/que-prendas-conviene-llevar-a-la-tintoreria";
 const faqs=[
   {question:"¿Una campera siempre va a tintorería?",answer:"No. Si la etiqueta permite lavado con agua y el tejido, relleno y accesorios son compatibles, puede no necesitar tintorería. Las camperas forradas, con cuero, adornos o acabados especiales deben evaluarse antes."},
   {question:"¿La lana y la seda requieren siempre limpieza en seco?",answer:"No por el nombre de la fibra solamente. Algunas prendas admiten lavado delicado y otras exigen cuidado profesional; además importan forros, tintes, adornos y acabados. Seguí la etiqueta de la prenda completa."},
-  {question:"¿Puedo llevar una sola prenda con una mancha?",answer:"Sí, pero informá qué causó la mancha, cuándo ocurrió y si aplicaste algún producto. El resultado no se puede garantizar sin evaluar tejido, color y antigüedad."},
+  {question:"¿Puedo llevar una sola prenda con una mancha?",answer:"Sí, pero informá qué causó la mancha, cuándo ocurrió y si aplicaste algún producto. Preferimos revisar tejido, color y antigüedad antes de tocarla: insistir a ciegas es lo que termina abriendo el color o marcando la tela."},
   {question:"¿Hay que limpiar un traje después de cada uso?",answer:"No hay una frecuencia universal. Ventilalo y revisá olor, manchas y uso real; el exceso de limpieza también puede desgastar. Si hay una mancha, consultá antes de frotar o guardar la prenda."}
 ];
 

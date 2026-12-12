@@ -10,7 +10,9 @@ import "./aquabon.css";
 import "./sections.css";
 
 
-const description = "Valet, tintorería, acolchados y zapatillas en Mar del Plata. Más de 10 años lavando con cuidado. Retiro y entrega a domicilio. Consultá por WhatsApp.";
+// Plan SEO del 12/12/2026: la description de la home nombra Gascón 2189 y el centro, que es la
+// señal de zona que falta reforzar. El title y el H1 no cambian: siguen por "lavandería y tintorería".
+const description = "Valet, acolchados, zapatillas y tintorería en Gascón 2189, a metros del centro de Mar del Plata. Retiro y entrega a domicilio. Consultá por WhatsApp.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

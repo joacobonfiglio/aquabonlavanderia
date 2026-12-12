@@ -71,6 +71,7 @@ export default function Page() {
       <li>Decinos si le aplicaste agua, calor, alcohol o algún quitamanchas: cambia lo que se puede intentar.</li>
       <li>Si tiene piel o capucha desmontable, llevala también.</li>
     </ul>
+    <p>Con eso ya definimos el camino: si la etiqueta marca el círculo de cuidado profesional, va como <Link href="/servicios/tintoreria">tintorería en Mar del Plata</Link>, con el tratamiento coordinado y el seguimiento a cargo nuestro. Si admite agua, entra en el <Link href="/servicios/lavado-de-camperas-y-tapados">lavado de camperas y tapados en Mar del Plata</Link>, donde revisamos forro, relleno y accesorios antes de mojarla. En los dos casos te confirmamos importe y plazo antes de aceptar el abrigo.</p>
 
     <LocalCta service="camperas" />
 

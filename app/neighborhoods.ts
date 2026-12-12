@@ -111,7 +111,9 @@ export const neighborhoods: Record<string, Neighborhood> = {
       { question: "¿Entran a buscar la ropa al departamento?", answer: "Coordinamos el retiro en la puerta del edificio o donde nos indiques. Decinos dirección, piso y timbre, y en qué franja hay alguien." },
     ],
     services: ["/servicios/valet-de-ropa", "/servicios/lavado-de-acolchados", "/servicios/retiro-y-entrega-de-ropa"],
-    nearby: ["lavanderia-centro-mar-del-plata", "lavanderia-constitucion-mar-del-plata"],
+    // Plan SEO del 12/12/2026: los barrios cercanos de una página del centro o del sur enlazan
+    // solo a barrios del centro y del sur. Antes acá iba Constitución, que es del norte.
+    nearby: ["lavanderia-centro-mar-del-plata", "lavanderia-plaza-mitre-mar-del-plata"],
     guides: ["como-preparar-la-ropa-blanca-de-un-alquiler-temporario", "checklist-recambio-ropa-blanca-airbnb", "como-secar-un-acolchado"],
     extra: { href: "/empresas/lavanderia-airbnb", label: "Ver el servicio para Airbnb y alquileres temporarios" },
   },

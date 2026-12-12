@@ -49,7 +49,7 @@ export default function Page(){
     <div className="frequency-grid">
       <article><strong>Ventana abierta</strong><p>Renueva el aire cuando el exterior está menos húmedo. Una apertura cruzada breve suele mover más aire que una rendija sin circulación.</p></article>
       <article><strong>Ventilador</strong><p>Rompe la capa de aire húmedo alrededor del tejido. Ubicalo con estabilidad y lejos de agua, sin dirigirlo a máxima potencia sobre una sola prenda.</p></article>
-      <article><strong>Deshumidificador</strong><p>Retira agua del aire y es útil cuando no se puede ventilar bien. Seguí su capacidad, ubicación, limpieza y seguridad indicadas por el fabricante.</p></article>
+      <article><strong>Deshumidificador</strong><p>Retira agua del aire y es útil cuando la casa se ventila poco. Seguí su capacidad, ubicación, limpieza y seguridad indicadas por el fabricante.</p></article>
       <article><strong>Secadora</strong><p>Usala solo si la etiqueta lo permite y elegí el nivel de calor correspondiente. Los puntos del símbolo indican temperatura, no duración.</p></article>
     </div>
     <p>El CDC aconseja mantener baja la humedad interior y asegurar que el aire circule; la EPA resume la prevención del moho en una idea central: controlar la humedad. Ningún aparato reemplaza revisar la etiqueta ni permite aplicar calor directo a cualquier prenda.</p>

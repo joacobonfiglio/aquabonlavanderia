@@ -46,7 +46,7 @@ export const serviceCopy: Record<string, ServiceCopy> = {
       proceso: "Cómo coordinás el lavado de tu acolchado",
       faq: "Preguntas frecuentes sobre el lavado de acolchados",
       otros: "Otros servicios en el mismo mostrador",
-      guias: "Guías de acolchados, si preferís hacerlo en casa",
+      guias: "Qué arruina un acolchado: nuestras guías",
     },
     sections: [
       {
@@ -96,7 +96,7 @@ export const serviceCopy: Record<string, ServiceCopy> = {
           ] },
           { kind: "cards", cards: [
             { title: "Qué sube el precio", copy: "El tamaño, el relleno de pluma, las manchas que necesitan tratamiento previo y el retiro a domicilio, que se cotiza aparte según la zona." },
-            { title: "Qué define el plazo", copy: "El secado. Es la etapa más larga y la que no se puede apurar sin arruinar el relleno. Te lo confirmamos cuando dejás la pieza." },
+            { title: "Qué define el plazo", copy: "El secado. Es la etapa más larga, y apurarla es lo que apelmaza el relleno y deja olor. Te lo confirmamos cuando dejás la pieza." },
             { title: "Cómo saber lo tuyo", copy: "Mandanos por WhatsApp el tamaño, el relleno y una foto de la etiqueta y de cualquier mancha. Con eso te orientamos antes de que vengas." },
           ] },
         ],
@@ -175,6 +175,10 @@ export const serviceCopy: Record<string, ServiceCopy> = {
         ],
         links: [
           { label: "Lavandería en el Centro de Mar del Plata", href: "/lavanderia-centro-mar-del-plata" },
+          { label: "Plaza Mitre", href: "/lavanderia-plaza-mitre-mar-del-plata" },
+          { label: "Güemes", href: "/lavanderia-guemes-mar-del-plata" },
+          { label: "La Perla", href: "/lavanderia-la-perla-mar-del-plata" },
+          { label: "Zona sur", href: "/lavanderia-zona-sur-mar-del-plata" },
           { label: "Retiro y entrega a domicilio", href: "/servicios/retiro-y-entrega-de-ropa" },
         ],
       },
@@ -188,7 +192,7 @@ export const serviceCopy: Record<string, ServiceCopy> = {
       proceso: "Cómo dejás tu abrigo",
       faq: "Preguntas frecuentes sobre camperas y tapados",
       otros: "Otros servicios en el mismo mostrador",
-      guias: "Guías de abrigos, si preferís hacerlo en casa",
+      guias: "Qué arruina un abrigo: nuestras guías",
     },
     sections: [
       {
@@ -269,7 +273,7 @@ export const serviceCopy: Record<string, ServiceCopy> = {
       proceso: "Cómo nos dejás las zapatillas",
       faq: "Preguntas frecuentes sobre el lavado de zapatillas",
       otros: "Otros servicios en el mismo mostrador",
-      guias: "Guías de zapatillas, si preferís hacerlo en casa",
+      guias: "Qué arruina unas zapatillas: nuestras guías",
     },
     sections: [
       {
@@ -355,14 +359,18 @@ export const serviceCopy: Record<string, ServiceCopy> = {
       proceso: "De tu bolsa al aviso de WhatsApp",
       faq: "Preguntas frecuentes sobre el valet de ropa",
       otros: "Otros servicios en el mismo mostrador",
-      guias: "Guías de lavado, si preferís hacerlo en casa",
+      guias: "Qué arruina la ropa en el lavarropas",
     },
     sections: [
       {
-        id: "que-es-valet", heading: "Qué es el servicio de valet en una lavandería", tone: "claro",
+        // Plan SEO del 12/12/2026: "qué es valet de lavandería" y sus variantes aparecían en
+        // posición 6 a 8 sin clics. El H2 usa la pregunta tal como se busca y la respuesta
+        // directa abre la sección, antes de cualquier otro H2 de la página.
+        id: "que-es-valet", heading: "¿Qué es el valet de lavandería?", tone: "claro",
         lead: "Es la ropa de todos los días, lavada, secada y doblada en un solo pedido. Por bolsa, no por prenda.",
         blocks: [
           { kind: "text", paragraphs: [
+            "El valet es lavar tu ropa de todos los días en un solo pedido, sin separarla prenda por prenda: la traés en una bolsa a Gascón 2189, o la retiramos a domicilio, y te la devolvemos lavada, secada y doblada. Es para la ropa de uso diario: remeras, ropa interior, jeans, toallas y sábanas. Los acolchados, las camperas y las zapatillas se cotizan aparte, y las prendas con etiqueta de limpieza en seco van a tintorería. El planchado no está incluido: se pide aparte.",
             "Vos juntás la ropa de la semana en una bolsa y nos la dejás, o la pasamos a buscar. Nosotros la separamos por color, tejido y tipo de cuidado, la lavamos, la secamos y te la devolvemos doblada y lista para guardar. No tenés que cargar, tender, esperar a que seque ni doblar.",
             "Es el servicio que más piden quienes viven en departamento sin balcón o sin lavarropas grande. En Mar del Plata eso tiene un costo concreto: secar adentro en invierno deja olor a humedad en la ropa y condensación en las paredes. Con el valet la ropa vuelve seca.",
           ] },

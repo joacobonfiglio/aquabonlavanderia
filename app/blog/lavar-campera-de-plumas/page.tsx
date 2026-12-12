@@ -63,6 +63,7 @@ export default function Page() {
       <li><strong>No la entregamos húmeda.</strong> El secado es la etapa que más miramos: tiene que estar seca por dentro y con el relleno repartido.</li>
       <li><strong>Sin promesas que no dependen de nosotros.</strong> Una pluma ya dañada o una mancha vieja no siempre se recuperan del todo, y te lo decimos al revisarla.</li>
     </ul>
+    <p>Si la etiqueta prohíbe el agua o la campera tiene detalles de piel, cuero o membrana, no va al lavarropas ni al nuestro: se trabaja como <Link href="/servicios/tintoreria">tintorería en Mar del Plata</Link>, con el tratamiento coordinado y el seguimiento a cargo nuestro.</p>
     <p>Más guías de abrigos y prendas especiales en <Link href="/blog/tema/tintoreria">tintorería y prendas especiales</Link>.</p>
 
     <LocalCta service="camperas" message={whatsapp}>Si estás en Mar del Plata, dejala lista para el próximo invierno: mandanos una foto de la campera y de la etiqueta por WhatsApp y te decimos qué necesita, con importe y plazo antes. Si estás en <Link className="link" href="/lavanderia-los-troncos-mar-del-plata">Los Troncos</Link> o en otro de los barrios donde retiramos, la pasamos a buscar.</LocalCta>

@@ -49,6 +49,7 @@ export default function Page(){const faqSchema={"@context":"https://schema.org",
   <h2 id="profesional">Cuándo conviene llevar el saco a tintorería</h2>
   <p>Consultá si la etiqueta indica cuidado profesional, prohíbe el lavado, el saco está estructurado, tiene una mancha difícil o forma parte de un traje que querés conservar parejo. También si falta la etiqueta o desconocés qué producto se aplicó antes.</p>
   <p>En Aquabon recibimos sacos en Gascón 2189, en el centro de Mar del Plata. Revisamos etiqueta, forro, manchas y estado antes de confirmar el <Link href="/servicios/tintoreria">servicio de tintorería</Link>, el precio y el plazo. Cuando necesita tratamiento especializado, se coordina fuera del local. Podés mandar fotos por WhatsApp para una orientación inicial, pero la confirmación requiere ver la prenda.</p>
+  <p>Si el saco es de paño o lana gruesa y lo querés dejar listo antes de guardarlo, entra en el mismo pedido que el resto de los abrigos: mirá el <Link href="/servicios/lavado-de-camperas-y-tapados">lavado de camperas y tapados en Mar del Plata</Link>, donde revisamos forro, estructura y accesorios por dentro y por fuera.</p>
 
   <LocalCta service="tintoreria" />
 

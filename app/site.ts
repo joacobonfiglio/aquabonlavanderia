@@ -40,25 +40,36 @@ export const hoursSentence = "Lunes a viernes de 8:30 a 20:00 y sábados de 9:00
 
 // Barrios con retiro y entrega. Centro, Güemes, Chauvin y La Perla los confirmó Joaco el 24/10/2026;
 // los otros siete, con el plan de SEO del 07/11/2026. Costo y disponibilidad se coordinan en cada pedido.
-// Orden: primero los que tienen página publicada desde antes.
-export const pickupZones = [
-  { name: "Centro", slug: "lavanderia-centro-mar-del-plata" },
-  { name: "Güemes", slug: "lavanderia-guemes-mar-del-plata" },
-  { name: "Chauvin", slug: "lavanderia-chauvin-mar-del-plata" },
-  { name: "La Perla", slug: "lavanderia-la-perla-mar-del-plata" },
-  { name: "Playa Grande", slug: "lavanderia-playa-grande-mar-del-plata" },
-  { name: "Plaza Mitre", slug: "lavanderia-plaza-mitre-mar-del-plata" },
-  { name: "Stella Maris", slug: "lavanderia-stella-maris-mar-del-plata" },
-  { name: "Los Troncos", slug: "lavanderia-los-troncos-mar-del-plata" },
-  { name: "Parque Luro", slug: "lavanderia-parque-luro-mar-del-plata" },
-  { name: "Punta Mogotes", slug: "lavanderia-punta-mogotes-mar-del-plata" },
-  { name: "Constitución", slug: "lavanderia-constitucion-mar-del-plata" },
+// Orden (plan SEO del 12/12/2026): primero el centro, después la zona sur y al final el resto. Es el
+// orden con el que se listan los barrios en la home, en /lavanderia-mar-del-plata y en el retiro.
+// `area` agrupa los barrios: "centro" y "sur" son las zonas que refuerza esta tanda; "norte" se
+// mantiene como está (Constitución y Parque Luro conservan sus URLs y sus páginas).
+export type PickupArea = "centro" | "sur" | "norte";
+export const pickupZones: { name: string; slug: string; area: PickupArea }[] = [
+  { name: "Centro", slug: "lavanderia-centro-mar-del-plata", area: "centro" },
+  { name: "Plaza Mitre", slug: "lavanderia-plaza-mitre-mar-del-plata", area: "centro" },
+  { name: "Güemes", slug: "lavanderia-guemes-mar-del-plata", area: "centro" },
+  { name: "La Perla", slug: "lavanderia-la-perla-mar-del-plata", area: "centro" },
+  { name: "Chauvin", slug: "lavanderia-chauvin-mar-del-plata", area: "centro" },
+  { name: "Playa Grande", slug: "lavanderia-playa-grande-mar-del-plata", area: "sur" },
+  { name: "Stella Maris", slug: "lavanderia-stella-maris-mar-del-plata", area: "sur" },
+  { name: "Los Troncos", slug: "lavanderia-los-troncos-mar-del-plata", area: "sur" },
+  { name: "Punta Mogotes", slug: "lavanderia-punta-mogotes-mar-del-plata", area: "sur" },
+  { name: "Constitución", slug: "lavanderia-constitucion-mar-del-plata", area: "norte" },
+  { name: "Parque Luro", slug: "lavanderia-parque-luro-mar-del-plata", area: "norte" },
 ];
+
+// Landing que agrupa los barrios del sur (plan SEO del 12/12/2026). Fuente única de su ruta.
+export const SOUTH_ZONE_PATH = "/lavanderia-zona-sur-mar-del-plata";
+export const southZones = pickupZones.filter(z => z.area === "sur");
+// "A, B, C y D" con los barrios del sur, para el texto visible y las metas.
+export const southZonesSentence = southZones.map(z => z.name).join(", ").replace(/, ([^,]*)$/, " y $1");
+export const isSouthZone = (slug: string) => southZones.some(z => z.slug === slug);
 
 // "A, B y C" con los once barrios, para el texto visible.
 export const pickupZonesSentence = pickupZones.map(z => z.name).reduce((acc, name, i, all) => i === 0 ? name : i === all.length - 1 ? `${acc} y ${name}` : `${acc}, ${name}`, "");
 // Versión corta para metas y frases donde no entran los once.
-export const pickupZonesShort = "Centro, Güemes, Chauvin, La Perla, Playa Grande y más barrios";
+export const pickupZonesShort = "Centro, Güemes, La Perla, Playa Grande, Los Troncos y más barrios";
 
 export const mapsDirections = "https://www.google.com/maps/dir/?api=1&destination=Gasc%C3%B3n+2189%2C+Mar+del+Plata%2C+Argentina";
 export const mapsEmbed = "https://www.google.com/maps?q=Gasc%C3%B3n+2189%2C+Mar+del+Plata%2C+Argentina&output=embed";

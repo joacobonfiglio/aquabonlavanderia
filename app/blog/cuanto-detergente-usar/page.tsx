@@ -18,9 +18,12 @@ const faqs=[
   {question:"¿Dónde se coloca el detergente?",answer:"Depende del lavarropas y del formato. Revisá el manual para saber si corresponde al cajón, al tambor o a un dosificador automático. Nunca pongas una cápsula en el cajón salvo que el fabricante lo indique."}
 ];
 
+// Plan SEO del 12/12/2026: title y description reescritos para ganar CTR (la guía estaba en
+// posición 7 a 11 con clics casi nulos). El H1 no cambia. Excepción autorizada a la regla del
+// " | Aquabon" al final: con el sufijo, estos titles pasan los 60 caracteres.
 export const metadata:Metadata={
-  title:"Cuánto detergente usar en el lavarropas | Aquabon",
-  description:"Cuánto detergente usar según carga, suciedad, concentración y dureza del agua. Evitá residuos y espuma excesiva con esta guía de Aquabon.",
+  title:"Cuánto detergente usar en el lavarropas (líquido o en polvo)",
+  description:"La medida justa según la carga y el tipo de detergente, y por qué usar de más deja la ropa áspera, con olor y con restos blancos.",
   alternates:{canonical:path},
   openGraph:{title,description,type:"article",locale:"es_AR",url:path,publishedTime:"2026-10-12",images:[{url:illustration.image,width:1400,height:788,alt: illustration.alt}]}
 };
@@ -28,7 +31,7 @@ export const metadata:Metadata={
 export default function Page(){
   const faqSchema={"@context":"https://schema.org","@type":"FAQPage",mainEntity:faqs.map(f=>({"@type":"Question",name:f.question,acceptedAnswer:{"@type":"Answer",text:f.answer}}))};
   return <ArticleLayout updated="2026-11-20" title={title} description={description} slug="cuanto-detergente-usar" date="2026-10-12" readingTime="7 MIN DE LECTURA" cluster="Lavado" image={illustration.image} service="valet">
-    <p className="article-lead"><strong>La cantidad correcta no se puede resumir en un número válido para todos los lavados.</strong> Tomá como base la tabla del detergente para el tamaño de tu carga y ajustá solo por nivel de suciedad, dureza del agua, concentración del producto y tipo de lavarropas. Más detergente no significa ropa más limpia.</p>
+    <p className="article-lead"><strong>La cantidad correcta no es un número único para todos los lavados.</strong> Tomá como base la tabla del detergente para el tamaño de tu carga y ajustá solo por nivel de suciedad, dureza del agua, concentración del producto y tipo de lavarropas. Más detergente no significa ropa más limpia.</p>
     <nav className="article-toc" aria-label="Índice de la guía"><strong>En esta guía</strong><ol><li><a href="#respuesta">La respuesta corta</a></li><li><a href="#factores">Qué cambia la dosis</a></li><li><a href="#medir">Cómo medirla</a></li><li><a href="#exceso">Señales de exceso</a></li><li><a href="#poco">Señales de falta</a></li><li><a href="#formatos">Líquido, polvo o cápsulas</a></li></ol></nav>
 
     <h2 id="respuesta">Cuánto detergente usar: la respuesta corta</h2>

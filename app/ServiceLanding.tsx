@@ -11,7 +11,7 @@ import JsonLd from "./JsonLd";
 import Img from "./Img";
 import { Clothesline, GuideCards, PageHero, Process, Ribbon, type Step } from "./Blocks";
 import { WhatsAppIcon } from "./ui";
-import { SITE_URL, business, pickupZones, services } from "./site";
+import { SITE_URL, SOUTH_ZONE_PATH, business, pickupZones, services, southZonesSentence } from "./site";
 import { guide } from "./guides";
 import { seoDescriptions } from "./seo-descriptions";
 
@@ -96,6 +96,7 @@ export default function ServiceLanding({ data, design }: { data: LandingData; de
         <div className="wrap">
           <div className="h-head h-head--split"><h2 id="zonas-titulo">Barrios con retiro y entrega</h2><p>Retiramos y entregamos en once barrios de Mar del Plata. Elegí tu zona para ver cómo coordinamos ahí, o mandanos tu dirección para confirmar costo y disponibilidad.</p></div>
           <ul className="feature-grid feature-grid--zonas">{pickupZones.map(z => <li key={z.slug}><h3>{z.name}</h3><p>Ropa cotidiana, acolchados y prendas especiales, con retiro y entrega coordinados.</p><Link className="link" href={"/" + z.slug}>Lavandería en {z.name}</Link></li>)}</ul>
+          <p className="note">Si vivís en el sur, mirá cómo coordinamos en <Link className="link" href={SOUTH_ZONE_PATH}>la zona sur de Mar del Plata</Link>: {southZonesSentence}.</p>
           <p className="note">¿Estás en otra zona? <WhatsAppLink message="Hola Aquabon, estoy en __ y necesito lavar __. ¿Pueden retirar en mi dirección?" ubicacion="otras_zonas">Consultanos tu dirección</WhatsAppLink>. Te indicamos si podemos coordinar el pedido.</p>
         </div>
       </section> : null}
@@ -149,7 +150,7 @@ export default function ServiceLanding({ data, design }: { data: LandingData; de
 
       <section className="p-sec p-sec--espuma" style={{ paddingBlock: "clamp(48px, 6vw, 72px)" }} aria-labelledby="guias-titulo">
         <div className="wrap">
-          <div className="h-head h-head--split" style={{ marginBottom: 24 }}><h2 id="guias-titulo" style={{ fontSize: "clamp(1.6rem, 3vw, 2.2rem)" }}>{h?.guias ?? "Si preferís hacerlo en casa"}</h2><p><Link className="link" href="/blog">Ver todas las guías</Link></p></div>
+          <div className="h-head h-head--split" style={{ marginBottom: 24 }}><h2 id="guias-titulo" style={{ fontSize: "clamp(1.6rem, 3vw, 2.2rem)" }}>{h?.guias ?? "Guías para no arruinar la prenda"}</h2><p><Link className="link" href="/blog">Ver todas las guías</Link></p></div>
           <GuideCards compact guides={relatedGuides.slice(0, 3)} />
         </div>
       </section>

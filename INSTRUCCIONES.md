@@ -5,7 +5,7 @@ Este es el documento de referencia de la web de Aquabon: identidad del negocio, 
 - **Responsable del proyecto:** Joaco.
 - **Diseño y desarrollo:** Traka (https://trakadigital.com).
 - **Producción:** https://www.aquabonlavanderia.com (Vercel, se publica desde `main`).
-- **Última actualización de este manual:** 20/11/2026.
+- **Última actualización de este manual:** 12/12/2026.
 
 **Regla para mantener este manual:** si cambia un dato del negocio, una regla o una decisión, se actualiza este archivo en el mismo PR que hace el cambio, y se suma una línea en el [historial de decisiones](#12-historial-de-decisiones).
 
@@ -43,7 +43,7 @@ Fuente única en el código: `app/site.ts`. **Nunca escribir estos datos a mano 
 | Web | https://www.aquabonlavanderia.com |
 | Horario | Lunes a viernes de 8:30 a 20:00 y sábados de 9:00 a 14:00. Sin turno. |
 | Experiencia | Más de 10 años en el rubro |
-| Retiro y entrega | **Once barrios** (fuente única: `pickupZones` en `app/site.ts`): Centro, Güemes, Chauvin y La Perla (confirmados el 24/10/2026) y Playa Grande, Plaza Mitre, Stella Maris, Los Troncos, Parque Luro, Punta Mogotes y Constitución (plan de SEO del 07/11/2026). Costo y disponibilidad se confirman en cada pedido. Para otras zonas: "consultanos". |
+| Retiro y entrega | **Once barrios** (fuente única: `pickupZones` en `app/site.ts`): Centro, Güemes, Chauvin y La Perla (confirmados el 24/10/2026) y Playa Grande, Plaza Mitre, Stella Maris, Los Troncos, Parque Luro, Punta Mogotes y Constitución (plan de SEO del 07/11/2026). Cada barrio tiene un campo `area` (`centro`, `sur` o `norte`) y la lista está ordenada centro → sur → resto: ese es el orden con el que se listan en todo el sitio. Costo y disponibilidad se confirman en cada pedido. Para otras zonas: "consultanos". |
 | Precios | **No se publican.** Se pasan por WhatsApp antes de que la persona deje la ropa. |
 | Ficha de Google | https://maps.google.com/?cid=16265134030335527067 (sin acortadores) |
 | Ubicación (pin de Google) | -38.0081341, -57.5480847 |
@@ -82,7 +82,7 @@ Si una página nueva no cumple las dos cosas, no se publica.
 4. **No publicar precios.** Ni "desde", ni rangos, ni en empresas. Decisión de Joaco del 05/11/2026.
 5. **Nada de manipulación.** Sin texto oculto, sin repetir palabras clave de más, sin instrucciones para IAs dentro de las páginas, sin reseñas falsas y sin `aggregateRating` propio en el JSON-LD.
 6. **Reseñas solo reales**, copiadas tal cual de la ficha de Google, con nombre y fecha como figuran ahí. Nunca escritas por nosotros.
-7. **No mencionar otras marcas del negocio.** Solo existe Aquabon. Nunca "Albor" ni otra submarca.
+7. **No mencionar otras marcas del negocio.** Solo existe Aquabon. Nunca "Albor" ni otra submarca. Tampoco competidores: **nunca la marca 5asec** ni variantes, y **ningún enlace ni texto de tintoreriaconstitucion.com** (es un cliente de Traka, pero para quien lee son negocios independientes).
 8. **No usar fotos del local** ni de personas que parezcan clientes reales, salvo fotos que pase Joaco para eso.
 9. **No prometer resultados.** El resultado depende del tejido, el estado y la etiqueta de cada prenda: decirlo así.
 10. **Verificar antes de decir que algo está listo.** Si algo no se pudo verificar, decirlo.
@@ -146,6 +146,7 @@ Empiezan con "Hola Aquabon," y piden lo que necesitamos para responder rápido, 
 | Empresas | `/empresas` y 6 rubros en `/empresas/<slug>` | `app/SeoLanding.tsx` + `app/BusinessLanding.tsx` |
 | Lavandería en Mar del Plata | `/lavanderia-mar-del-plata` | `app/MdpLanding.tsx` |
 | Barrios (11) | `/lavanderia-<barrio>-mar-del-plata`, uno por cada entrada de `pickupZones` | `CentroLanding` (Centro) y `NeighborhoodLanding` (los otros diez) |
+| Zona sur | `/lavanderia-zona-sur-mar-del-plata` | `app/lavanderia-zona-sur-mar-del-plata/page.tsx` (plantilla propia) |
 | Blog | `/blog` y 38 guías en `/blog/<slug>` | `app/blog/ArticleLayout.tsx` |
 | Temas del blog (6) | `/blog/tema/<tema>`, uno por cada entrada de `guidePillars` | `app/blog/TopicPage.tsx` |
 | Nosotros | `/nosotros` | `app/nosotros/page.tsx` |
@@ -160,6 +161,8 @@ Empiezan con "Hola Aquabon," y piden lo que necesitamos para responder rápido, 
 - El hub `/blog` lista cada tema en secciones estáticas, sin JavaScript (solo con su tema principal), y enlaza a la página de cada tema. Un tema sin guías no se muestra en el hub.
 
 **Una intención por URL.** Mapa vigente desde el 07/11/2026 (sobre Search Console, 13/09 a 07/11): la home va por "lavandería **y tintorería** en Mar del Plata" y por la marca; `/lavanderia-mar-del-plata` se queda con "lavandería mar del plata", porque Google ya la prefiere (1.023 impresiones contra 483 de la home). Los dos titles y los dos H1 tienen que ser distintos. Nunca crear otra página que compita por lo mismo: se mejora la que ya existe.
+
+Desde el 12/12/2026 se suman dos intenciones de zona: `/servicios/tintoreria` va por "tintorería mar del plata" con foco en el centro (title y H1 "Tintorería en el centro de Mar del Plata") y `/lavanderia-zona-sur-mar-del-plata` por "lavandería zona sur mar del plata", "lavadero zona sur" y "tintorería zona sur". La landing de zona sur **no** compite por "lavandería mar del plata".
 
 **Una sola página por servicio.** Los servicios no se duplican por barrio. Las páginas de barrio son de lavandería; si hace falta cubrir un barrio para un servicio, va como H2 dentro de la página del servicio (así se resolvió el Centro en `/servicios/tintoreria`).
 
@@ -211,8 +214,8 @@ Si `scripts/*.sh` da "Permission denied": `bash scripts/sites-env.sh -- bash scr
 ## 7. Reglas SEO por página
 
 - Un solo **H1**, con la búsqueda principal ("… en Mar del Plata" en servicios y landings).
-- **Title** de 60 caracteres o menos, terminado en ` | Aquabon` y único.
-- **Description** de 158 caracteres o menos, única, con la búsqueda y un llamado a la acción.
+- **Title** de 60 caracteres o menos y único. Termina en ` | Aquabon`, salvo en las guías del blog donde el sufijo no entra sin pasarse de 60: ahí vale el title sin marca (excepción abierta el 12/12/2026 para las guías reescritas por CTR).
+- **Description** de 155 caracteres o menos, única, con la búsqueda y un llamado a la acción. (`tests/seo-pages.test.mjs` corta a los 158; 155 es el objetivo, para que no se trunque en Google.)
 - **Canonical** igual a la ruta. **Open Graph** con imagen y `alt`.
 - URL en minúsculas, sin tildes, con guiones y descriptiva.
 - **Una intención por URL.** Antes de crear una página, buscar si ya hay otra que responda lo mismo. Si existe, se mejora esa.
@@ -221,6 +224,7 @@ Si `scripts/*.sh` da "Permission denied": `bash scripts/sites-env.sh -- bash scr
 - **Páginas de servicio:** H2 propios con las palabras que se buscan para ese servicio, mínimo 800 palabras de contenido propio (sin navegación, soga de servicios, tarjetas de guías ni footer) y los bloques compartidos siempre después del contenido propio. Los H2 y el texto largo van en `app/service-copy.ts`.
 - **Páginas de barrio:** al menos un 60% de contenido propio; no basta con cambiar el nombre del barrio. Title `Lavandería en {Barrio}, Mar del Plata | Aquabon`, H1 `Lavandería en {Barrio}`, intro con referencias reales del barrio, H2 `Retiro y entrega en {Barrio}`, H2 `Lo que más nos traen de {Barrio}`, tres preguntas propias, enlaces a tres servicios y a dos barrios vecinos, y `areaServed` del barrio en el schema.
 - **Guías del blog:** vocabulario argentino (lavarropas, lavandina, campera, remera, acolchado, jean), contexto local de Mar del Plata en la intro y en un H2 (humedad, salitre, arena en verano, temporada de alquileres, secado en departamentos sin balcón), un enlace al servicio dentro del primer tercio con un anchor que incluya "en Mar del Plata", y el bloque `<LocalCta>` antes de las preguntas frecuentes. `Article` con `spatialCoverage` y `about`.
+- **Barrios del centro y del sur** (Centro, Plaza Mitre, Güemes, La Perla, Chauvin, Playa Grande, Stella Maris, Los Troncos y Punta Mogotes): el bloque de barrios cercanos enlaza solo a barrios del centro y del sur, y las cuatro del sur enlazan además a `/lavanderia-zona-sur-mar-del-plata`. Las del norte (Constitución y Parque Luro) se mantienen como están: no se renombran ni se borran sus URLs.
 - **Constitución:** Tintorería Constitución es cliente de Traka en ese barrio. La página de Aquabon no usa "tintorería" en el title, el H1 ni los H2 (`noDryCleaning` en `app/neighborhoods.ts`); se enfoca en lavandería, acolchados, valet y zapatillas.
 
 ---
@@ -264,6 +268,7 @@ El paso a paso completo está en el skill `.claude/skills/publicar-contenido/SKI
 - Con el OK de Joaco: PR a `main`, merge y verificar que el deploy **Production** quede en `success`.
 - Si un `git push` se queda colgado: `git -c push.negotiate=false push -u origin <rama>`.
 - Si Vercel muestra un build "Canceled from the Vercel Dashboard", lo reemplazó uno más nuevo: no es un error del código.
+- **Dominio canónico `https://www.aquabonlavanderia.com`.** Desde el 12/12/2026 `next.config.ts` tiene una redirección 308 de todo el apex (`aquabonlavanderia.com`) al mismo path con www, además de lo que haga Vercel en el borde.
 
 ---
 
@@ -286,6 +291,13 @@ El paso a paso completo está en el skill `.claude/skills/publicar-contenido/SKI
 
 | Fecha | Decisión |
 |---|---|
+| 12/12/2026 | **Tanda de centro y zona sur.** La home, `/lavanderia-mar-del-plata` y `/servicios/tintoreria` nombran Gascón 2189 y "a metros del centro" en title, description y bajada. Los barrios se listan centro → sur → resto (campo `area` en `pickupZones`). Detalle en `docs/seo-2026-12.md`. |
+| 12/12/2026 | **Landing nueva `/lavanderia-zona-sur-mar-del-plata`**, con texto propio, para "lavandería zona sur mar del plata", "lavadero zona sur" y "tintorería zona sur". Agrupa Playa Grande, Stella Maris, Los Troncos y Punta Mogotes. No compite por "lavandería mar del plata". |
+| 12/12/2026 | **`/servicios/tintoreria` va por el centro:** title y H1 "Tintorería en el centro de Mar del Plata". Sigue siendo la única página de tintorería: no se crea ninguna otra para esa búsqueda. |
+| 12/12/2026 | **Title de las guías sin ` \| Aquabon`** cuando el sufijo las pasa de 60 caracteres. Se reescribieron title y description de las cuatro guías con más de 400 impresiones y CTR casi nulo (mate, jeans, destiñe, detergente); los H1 no cambiaron. |
+| 12/12/2026 | **Redirección 308 del apex al www** en `next.config.ts`, además de lo que haga Vercel. Se suman 301 de cuatro URLs de manchas que quedaron planificadas y nunca se publicaron (café, chocolate, desodorante, barro) a `/blog/como-sacar-manchas-dificiles-de-la-ropa`. |
+| 12/12/2026 | **Regla de tono, segunda pasada:** se eliminaron del sitio "hacelo/hacerlo en casa" y "no se puede". Cada aparición se reescribió mostrando qué daña la prenda y ofreciendo el servicio. Los H2 de guías de las páginas de servicio pasaron de "si preferís hacerlo en casa" a "Qué arruina …". |
+| 12/12/2026 | **Interlinkeado del blog:** cada guía enlaza dentro del texto al servicio que le corresponde (tabla de la tanda), con anclas descriptivas y un enlace por destino. `/servicios/tenido-de-prendas`, que es la que mejor convierte, recibe enlaces desde las guías de destiñe y de jeans. |
 | 20/11/2026 | **Home transaccional:** consulta de precio por WhatsApp desde el hero y desde cada prenda, sin el selector de dos pasos. En celular se reduce la tipografía y se oculta el ojo de buey decorativo para acercar la consulta. El bloque de confianza va después de las consultas por servicio. Se conserva `click_whatsapp` y cada acceso directo identifica el servicio. El botón flotante no se superpone al aviso de cookies en celular. |
 | 20/11/2026 | **Barrios en la home:** directorio compacto con enlaces ordenados alfabéticamente, consulta de dirección por WhatsApp y acceso al local. Reemplaza las once tarjetas que repetían el mismo texto. Los barrios siguen saliendo de `pickupZones`; el estilo es propio de este bloque y no modifica las tarjetas de otras páginas. |
 | 24/10/2026 | Joaco confirma retiro y entrega en Centro, Güemes, Chauvin y La Perla. Se publican las páginas de esos barrios. |
@@ -325,6 +337,10 @@ El paso a paso completo está en el skill `.claude/skills/publicar-contenido/SKI
 
 | Pendiente | Quién | Dónde va |
 |---|---|---|
+| **Calles de referencia y franjas de retiro por barrio** (tabla que Joaco iba a pasar aparte en la tanda del 12/12/2026). Hasta tenerla, ninguna página inventa calles ni distancias | Joaco confirma | `app/neighborhoods.ts` (`TODO(joaco)`) |
+| **Confirmar si se suma algún barrio más del sur** a `/lavanderia-zona-sur-mar-del-plata` | Joaco confirma | `app/site.ts` (`area: "sur"`) y la landing (`TODO(joaco)`) |
+| **Verificar en producción** que `aquabonlavanderia.com` (sin www) redirige con 301/308 al dominio con www: desde el contenedor no se puede alcanzar el dominio | Joaco o deploy | `curl -I https://aquabonlavanderia.com/` |
+| **Solicitar indexación** de `/lavanderia-zona-sur-mar-del-plata` y revalidación de la home, `/lavanderia-mar-del-plata`, `/servicios/tintoreria`, `/servicios/valet-de-ropa` y las cuatro guías reescritas | Joaco | Search Console |
 | Reseñas reales de la ficha de Google (6 a 9, con nombre y fecha) | Joaco las comparte | `app/Reviews.tsx` |
 | Fotos propias: fachada, mostrador, acolchado, zapatillas, ropa blanca | Joaco | `public/…` y reemplazo de imágenes repetidas |
 | Confirmar si la ropa blanca de Airbnb se trabaja "por juego/kit" con nombre propio y si se cuentan las piezas al recibir y devolver | Joaco confirma | `app/empresas/airbnb-copy.ts` (`TODO(joaco)`) |
@@ -348,7 +364,7 @@ El paso a paso completo está en el skill `.claude/skills/publicar-contenido/SKI
 ## 14. Documentos relacionados
 
 - `docs/plan-seo-ux-2026-11.md`: auditoría y backlog SEO/UX de noviembre de 2026.
-- `docs/seo-2026-10.md` y `docs/seo-2026-11.md`: registro mensual de publicaciones. El de noviembre cierra con el plan de SEO del 07/11/2026 y lo que queda pendiente de Joaco.
+- `docs/seo-2026-10.md`, `docs/seo-2026-11.md` y `docs/seo-2026-12.md`: registro mensual de publicaciones. El de noviembre cierra con el plan de SEO del 07/11/2026; el de diciembre, con la tanda de centro y zona sur.
 - `docs/estrategia-contenido-octubre-noviembre-2026.md`: estrategia editorial.
 - `docs/landings-zonas-2026-10.md` y `docs/retiro-zonas-2026-10.md`: trabajo de zonas y retiro.
 - `docs/tecnico-vinext.md`: notas técnicas del entorno vinext.

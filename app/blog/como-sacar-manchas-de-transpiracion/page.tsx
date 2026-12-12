@@ -63,6 +63,7 @@ export default function Page(){
 
     <h2 id="profesional">Cuándo conviene consultar por lavado y planchado</h2>
     <p>Si la marca es antigua, la camisa es delicada, necesitás varias prendas listas o querés lavado con terminación, consultá el <Link href="/servicios/lavado-y-planchado-de-camisas">lavado y planchado de camisas en Mar del Plata</Link>. En Aquabon recibimos en Gascón 2189, revisamos cada prenda y confirmamos proceso, precio y plazo antes de aceptar el trabajo. No garantizamos la remoción total de una mancha.</p>
+    <p>Para las remeras, los buzos y la ropa de entrenamiento de todos los días, la transpiración se trata junto con el resto de la bolsa: el <Link href="/servicios/valet-de-ropa">valet de ropa en Mar del Plata</Link> incluye el pretratado de la zona antes del lavado, así la marca no se va fijando lavado tras lavado.</p>
 
     <LocalCta service="camisas" />
 

@@ -9,7 +9,7 @@ import WhatsAppLink from "./WhatsAppLink";
 import TrackedLink from "./TrackedLink";
 import ChatPreview from "./ChatPreview";
 import { WhatsAppIcon } from "./ui";
-import { business, hoursSentence, mapsDirections, services, SITE_URL } from "./site";
+import { SOUTH_ZONE_PATH, business, hoursSentence, isSouthZone, mapsDirections, services, SITE_URL } from "./site";
 import { guide } from "./guides";
 import { localData } from "./LocalLanding";
 
@@ -22,6 +22,8 @@ export default function NeighborhoodLanding({ slug }: { slug: NeighborhoodSlug }
   const pickup = `Hola Aquabon, ¿llegan a mi dirección en ${n.name}? Es __ y necesito lavar __. Quisiera consultar cobertura, costo y disponibilidad.`;
   const featured = n.services.map(href => services.find(s => s.href === href)).filter((s): s is (typeof services)[number] => Boolean(s));
   const neighbours = n.nearby.map(s => ({ slug: s, name: s === "lavanderia-centro-mar-del-plata" ? "Centro" : neighborhoods[s]?.name })).filter(x => x.name);
+  // Plan SEO del 12/12/2026: los barrios del sur enlazan además a la landing que los agrupa.
+  const isSouth = isSouthZone(slug);
   const faqs = [
     { question: `¿Tienen local en ${n.name}?`, answer: `No, nuestro local está en ${business.address}. Pero no hace falta que vengas: en ${n.name} pasamos a buscar la ropa y te la llevamos cuando está lista.` },
     ...n.faqs,
@@ -92,7 +94,7 @@ export default function NeighborhoodLanding({ slug }: { slug: NeighborhoodSlug }
             <div className="h-head" data-reveal><p className="pick-step">{n.name.toUpperCase()} · MAR DEL PLATA</p><h2 id="zona-direccion">Nos encontrás en {business.street}</h2><p>Si preferís traerla, nuestro local está en {business.address}. Mirá el recorrido desde donde estás.</p></div>
             <ul className="fit-cards" data-reveal>
               <li><h3>Organizá tu visita</h3><p>{hoursSentence}, sin turno. Abrí la ruta desde tu ubicación para elegir cómo venir.<br /><TrackedLink className="link link--light" href={mapsDirections} target="_blank" rel="noreferrer" gaEvent="click_como_llegar" ubicacion="zona_direccion">Ver recorrido en Google Maps</TrackedLink></p></li>
-              <li><h3>Barrios de al lado</h3><p>También retiramos y entregamos cerca de {n.name}.<br />{neighbours.map(b => <span key={b.slug}><Link className="link link--light" href={"/" + b.slug}>Lavandería en {b.name}</Link><br /></span>)}</p></li>
+              <li><h3>Barrios de al lado</h3><p>También retiramos y entregamos cerca de {n.name}.<br />{neighbours.map(b => <span key={b.slug}><Link className="link link--light" href={"/" + b.slug}>Lavandería en {b.name}</Link><br /></span>)}{isSouth ? <Link className="link link--light" href={SOUTH_ZONE_PATH}>Lavandería en la zona sur</Link> : null}</p></li>
             </ul>
           </div>
         </div>

@@ -85,6 +85,7 @@ export default function Page() {
       <li>Guardar la prenda “para después”: el tiempo juega en contra de todas las manchas, sin excepción.</li>
     </ul>
     <p>Y uno más, que no es un error de técnica: insistir con una prenda que te importa. Si es el saco del trabajo, el vestido de una fiesta o una prenda de lana, el intento número cuatro en casa suele costar más que haber consultado el primer día. Para decidir, mirá <Link href="/blog/que-prendas-conviene-llevar-a-la-tintoreria">qué prendas conviene llevar a la tintorería</Link>.</p>
+    <p>Según la prenda, la mancha va por un camino o por el otro: un saco, un vestido con forro o un tapado se trabajan como <Link href="/servicios/tintoreria">tintorería en Mar del Plata</Link>, y la ropa de todos los días —remeras, jeans, toallas, sábanas— entra con el resto de la bolsa en el <Link href="/servicios/valet-de-ropa">valet de ropa en Mar del Plata</Link>, con la mancha tratada antes de que la prenda toque el agua.</p>
 
     <LocalCta service="tintoreria">
       Si estás en Mar del Plata, traenos la prenda antes de intentar nada más y contanos qué originó la mancha, cuándo pasó y qué le aplicaste. Revisamos tejido, forro y estado, y te decimos qué se puede hacer y hasta dónde: no vas a escuchar que sale todo si no sale todo.

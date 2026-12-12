@@ -93,6 +93,7 @@ export default function Page(){
     <h2 id="consulta">Cuándo conviene consultar antes de lavar</h2>
     <p>Consultá si la tina está tachada, el círculo indica cuidado profesional, la prenda combina varios materiales, tiene estructura o apliques, el color migra al probar en una zona oculta o la mancha ya recibió otros productos. En Aquabon recibimos prendas para evaluación de <Link href="/servicios/tintoreria">tintorería</Link> en Gascón 2189, Centro de Mar del Plata. Proceso, plazo y precio se confirman al revisar cada pieza.</p>
     <p>Para ropa cotidiana que sí admite lavado, también podés consultar el <Link href="/servicios/valet-de-ropa">valet de ropa</Link>. Si tu principal duda es el cambio de talla, ampliá con la guía sobre <Link href="/blog/como-evitar-que-la-ropa-se-encoja">cómo evitar que la ropa se encoja</Link>.</p>
+    <p>Un caso aparte son los vestidos de fiesta: tul, gasa, apliques, lentejuelas y forro conviven en la misma prenda y cada parte responde distinto. Para eso está la <Link href="/servicios/limpieza-de-vestidos-de-fiesta">limpieza de vestidos de fiesta en Mar del Plata</Link>, donde revisamos tejido, forro, adornos y manchas antes de elegir el proceso.</p>
 
     <LocalCta service="tintoreria" />
 

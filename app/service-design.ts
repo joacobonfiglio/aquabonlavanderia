@@ -12,7 +12,7 @@ export type ServiceDesign = {
 
 export const serviceDesigns: Record<string, ServiceDesign> = {
   "valet-de-ropa": {
-    symbol: "wash", guides: ["mancha-de-mate-en-la-ropa","como-lavar-la-ropa-despues-de-la-playa","simbolos-de-lavado-de-la-ropa","cuanto-detergente-usar","como-evitar-que-la-ropa-se-encoja","como-secar-ropa-dentro-de-casa","como-sacar-manchas-dificiles-de-la-ropa","como-sacar-olor-a-humo-de-la-ropa"],
+    symbol: "wash", guides: ["mancha-de-mate-en-la-ropa","cuanto-detergente-usar","como-sacar-manchas-dificiles-de-la-ropa","como-lavar-la-ropa-despues-de-la-playa","simbolos-de-lavado-de-la-ropa","como-evitar-que-la-ropa-se-encoja","como-secar-ropa-dentro-de-casa","como-sacar-olor-a-humo-de-la-ropa"],
     name: "Valet de ropa", title: ["Menos tiempo lavando,", "más tiempo para vos"],
     image: "/service-still-v2.webp", alt: "Ropa de uso diario lavada, seca y doblada, lista para guardar",
     tag: "", caption: "",
@@ -40,7 +40,7 @@ export const serviceDesigns: Record<string, ServiceDesign> = {
     ], closing: ["Tu cama renovada,", "sin ocupar tu casa"], variant: "soft"
   },
   tintoreria: {
-    symbol: "dryclean", guides: ["que-prendas-conviene-llevar-a-la-tintoreria", "que-es-la-limpieza-en-seco", "diferencia-entre-lavanderia-y-tintoreria", "como-lavar-ropa-delicada", "como-sacar-manchas-dificiles-de-la-ropa", "como-sacar-manchas-dificiles-de-la-ropa"],
+    symbol: "dryclean", guides: ["que-prendas-conviene-llevar-a-la-tintoreria", "que-es-la-limpieza-en-seco", "diferencia-entre-lavanderia-y-tintoreria", "como-lavar-ropa-delicada", "como-sacar-manchas-dificiles-de-la-ropa", "cuando-llevar-la-campera-a-la-tintoreria"],
     name: "Tintorería", title: ["Tu prenda especial,", "con seguimiento de principio a fin"],
     image: "/blog/revisar-prendas-tintoreria.webp", alt: "Revisión de un saco de vestir junto a otras prendas especiales",
     tag: "UN SOLO PUNTO DE CONTACTO", caption: "Recepción · Evaluación · Seguimiento",
@@ -138,7 +138,7 @@ export const serviceDesigns: Record<string, ServiceDesign> = {
     ], closing: ["Más caminos por andar,", "consultá por tu par"], variant: "soft"
   },
   "lavado-de-camperas-y-tapados": {
-    guides: ["lavar-campera-de-plumas", "como-limpiar-un-tapado-sin-danarlo", "como-limpiar-un-saco", "como-guardar-la-ropa-de-invierno", "que-es-la-limpieza-en-seco"],
+    guides: ["lavar-campera-de-plumas", "cuando-llevar-la-campera-a-la-tintoreria", "como-limpiar-un-tapado-sin-danarlo", "como-limpiar-un-saco", "como-guardar-la-ropa-de-invierno", "que-es-la-limpieza-en-seco"],
     name: "Camperas y tapados", title: ["Tu abrigo favorito,", "con el cuidado que necesita"],
     image: "/blog/revisar-tapado-etiqueta-forro.webp", alt: "Revisión de la etiqueta y el forro de un tapado de paño azul",
     tag: "CUIDAMOS LO QUE TE ABRIGA", caption: "Etiqueta · Forro · Relleno",

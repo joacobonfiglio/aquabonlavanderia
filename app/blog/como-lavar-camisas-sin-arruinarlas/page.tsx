@@ -78,7 +78,7 @@ export default function Page(){
     </ul>
 
     <h2>¿Cuándo conviene dejarla en manos profesionales?</h2>
-    <p>Si tenés varias camisas por semana, necesitás una terminación pareja o la prenda presenta manchas, estructura o una etiqueta restrictiva, podés consultar el <Link href="/servicios/valet-de-ropa">valet de ropa</Link> y el servicio de planchado. En Aquabon recibimos prendas en Gascón 2189, Centro de Mar del Plata, y confirmamos proceso, plazo y precio después de revisarlas. También conviene consultar antes si la camisa ya se encogió: la guía sobre <Link href="/blog/como-evitar-que-la-ropa-se-encoja">cómo evitar el encogimiento</Link> explica por qué no siempre es reversible.</p>
+    <p>Si tenés varias camisas por semana, necesitás una terminación pareja o la prenda presenta manchas, estructura o una etiqueta restrictiva, podés consultar el <Link href="/servicios/valet-de-ropa">valet de ropa</Link> o, si querés las camisas listas para colgar, el <Link href="/servicios/lavado-y-planchado-de-camisas">lavado y planchado de camisas en Mar del Plata</Link>, con lavado y terminación en un mismo pedido. En Aquabon recibimos prendas en Gascón 2189, Centro de Mar del Plata, y confirmamos proceso, plazo y precio después de revisarlas. También conviene consultar antes si la camisa ya se encogió: la guía sobre <Link href="/blog/como-evitar-que-la-ropa-se-encoja">cómo evitar el encogimiento</Link> explica por qué no siempre es reversible.</p>
 
     <LocalCta service="camisas" />
 

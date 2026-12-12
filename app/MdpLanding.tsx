@@ -9,7 +9,7 @@ import WhatsAppLink from "./WhatsAppLink";
 import TrackedLink from "./TrackedLink";
 import ChatPreview from "./ChatPreview";
 import { WhatsAppIcon } from "./ui";
-import { business, hours, hoursSentence, mapsDirections, mapsEmbed, pickupZones, services, SITE_URL } from "./site";
+import { SOUTH_ZONE_PATH, business, hours, hoursSentence, mapsDirections, mapsEmbed, pickupZones, services, southZonesSentence, SITE_URL } from "./site";
 import { guide } from "./guides";
 import { localData } from "./LocalLanding";
 import { seoDescriptions } from "./seo-descriptions";
@@ -42,7 +42,6 @@ export default function MdpLanding() {
     areaServed: [{ "@type": "City", name: "Mar del Plata" }, ...pickupZones.map(z => ({ "@type": "Place", name: `${z.name}, Mar del Plata` }))],
     availableChannel: { "@type": "ServiceChannel", serviceLocation: { "@id": SITE_URL + "/#business" }, servicePhone: business.phoneE164 },
   };
-  const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(f => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) };
   return <>
     <SiteHeader overlay />
     <main id="contenido" className="page">
@@ -85,6 +84,7 @@ export default function MdpLanding() {
               <Link className="link" href={"/" + z.slug}>Lavandería en {z.name}</Link>
             </li>)}
           </ul>
+          <p className="note">Si estás en el sur, mirá cómo coordinamos el retiro en <Link className="link" href={SOUTH_ZONE_PATH}>la zona sur de Mar del Plata</Link>: {southZonesSentence}.</p>
           <p className="note">¿Estás en otra zona? <WhatsAppLink className="link" message="Hola Aquabon, estoy en __ y necesito lavar __. ¿Pueden retirar en mi dirección?" ubicacion="otras_zonas">Consultanos tu dirección</WhatsAppLink>: te decimos si podemos coordinar el pedido. El costo y la disponibilidad se confirman en cada caso.</p>
         </div>
       </section>
@@ -133,7 +133,7 @@ export default function MdpLanding() {
 
       <section className="p-sec p-sec--espuma" aria-labelledby="mdp-guias">
         <div className="wrap">
-          <div className="h-head h-head--split"><h2 id="mdp-guias">Antes de lavar en casa</h2><Link className="link" href="/blog">Ver todas las guías</Link></div>
+          <div className="h-head h-head--split"><h2 id="mdp-guias">Antes de lavar: guías para cuidar tu ropa</h2><Link className="link" href="/blog">Ver todas las guías</Link></div>
           <GuideCards compact guides={[guide("diferencia-entre-lavanderia-y-tintoreria"), guide("cuanto-cuesta-lavar-un-acolchado"), guide("como-secar-ropa-dentro-de-casa")]} />
         </div>
       </section>
@@ -144,6 +144,5 @@ export default function MdpLanding() {
     </main>
     <SiteFooter />
     <JsonLd data={schema} />
-    <JsonLd data={faqSchema} />
   </>;
 }

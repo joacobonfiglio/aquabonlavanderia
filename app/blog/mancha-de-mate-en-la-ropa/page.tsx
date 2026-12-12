@@ -11,8 +11,11 @@ const slug = "mancha-de-mate-en-la-ropa";
 const path = `/blog/${slug}`;
 const title = "Mancha de mate en la ropa: qué hacer (y qué no) para no arruinarla";
 const lead = "La yerba tiñe más de lo que parece. Lo que hacés en los primeros minutos define si la mancha sale o se queda para siempre.";
-const metaTitle = "Mancha de mate en la ropa: qué hacer y qué no | Aquabon";
-const metaDescription = "Mancha de mate en la ropa: por qué el agua caliente y frotar la fijan, y qué evitar para no arruinar la prenda. Te ayudamos en Aquabon, Mar del Plata.";
+// Plan SEO del 12/12/2026: title y description reescritos para ganar CTR (la guía estaba en
+// posición 7 a 11 con clics casi nulos). El H1 no cambia. Excepción autorizada a la regla del
+// " | Aquabon" al final: con el sufijo, estos titles pasan los 60 caracteres.
+const metaTitle = "Cómo sacar una mancha de mate de la ropa (incluso blanca)";
+const metaDescription = "La yerba tiñe con el calor: qué hacer en los primeros minutos, qué productos evitar y cuándo conviene que la vea un lavadero antes de que se fije.";
 const image = illustration.image;
 const whatsapp = "Hola Aquabon, se me volcó mate en una prenda. Es una __ de __ (tela) y la mancha es de hace __. Les mando una foto de la mancha y de la etiqueta.";
 
@@ -63,7 +66,7 @@ export default function Page() {
       <li><strong>No la secamos con calor hasta revisarla.</strong> Si la mancha sigue, se vuelve a tratar o te avisamos. No queremos sellarla.</li>
       <li><strong>Te decimos la verdad.</strong> Si una mancha vieja ya está fijada, te lo decimos antes de tocarla. No prometemos que salga siempre: depende del tejido, del tiempo y de lo que se le haya aplicado.</li>
     </ul>
-    <p>Si la prenda es delicada o tiene forro, la evaluamos como tintorería. Y si la mancha es de otro origen, en la guía de <Link href="/blog/como-sacar-manchas-dificiles-de-la-ropa">manchas difíciles</Link> repasamos vino, aceite, sangre y protector solar.</p>
+    <p>Si la prenda es delicada o tiene forro, la evaluamos como <Link href="/servicios/tintoreria">tintorería en Mar del Plata</Link>: un saco, un vestido o una campera con relleno no entran al lavarropas por una mancha. Y si la mancha es de otro origen, en la guía de <Link href="/blog/como-sacar-manchas-dificiles-de-la-ropa">manchas difíciles</Link> repasamos vino, aceite, sangre y protector solar.</p>
 
     <h2>Otras manchas que se parecen a la de mate</h2>
     <p>El café, el té y el vino tinto también son manchas de taninos y se fijan por las mismas razones. Si además hay grasa, como en un café con leche, son dos manchas en una. Las marcas amarillas en el cuello o las axilas, en cambio, son otra historia: lo explicamos en <Link href="/blog/como-sacar-manchas-de-transpiracion">manchas de transpiración</Link>. Y si el accidente fue con base o labial, mirá <Link href="/blog/como-sacar-maquillaje-de-la-ropa">cómo sacar maquillaje de la ropa</Link>. Todas las guías por tema están en <Link href="/blog">Guías Aquabon</Link>.</p>

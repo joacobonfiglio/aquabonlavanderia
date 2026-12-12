@@ -52,8 +52,9 @@ export function localData(kind: "general" | keyof typeof areas | string): Landin
   if (kind === "general") {
     const path = "/lavanderia-mar-del-plata";
     return {
-      path, title: "Lavandería en Mar del Plata con retiro a domicilio | Aquabon",
-      description: "Lavandería en Mar del Plata: valet, acolchados, tintorería y zapatillas. Retiramos y entregamos en tu casa. Gascón 2189. Respondemos por WhatsApp.",
+      // Plan SEO del 12/12/2026: el title nombra el centro, que es la señal de zona que falta.
+      path, title: "Lavandería en Mar del Plata, a metros del centro | Aquabon",
+      description: "Valet, acolchados, tintorería y zapatillas en Gascón 2189. Retiro y entrega en el centro, Güemes, La Perla, Playa Grande, Los Troncos y Punta Mogotes.",
       eyebrow: "", h1: "Lavandería en Mar del Plata",
       intro: "Te sacamos el lavado de encima: ropa de todos los días, acolchados y prendas especiales, revisadas una por una. Local en Gascón 2189 y retiro en once barrios de Mar del Plata. Más de 10 años en el rubro.",
       event: "whatsapp_lavanderia_mdp", message: "Hola Aquabon, quería consultar por un servicio de lavandería.", cta: "Consultar por WhatsApp",

@@ -74,6 +74,7 @@ export default function Page(){
     <h2 id="consulta">Cuándo conviene llevar la prenda a tintorería</h2>
     <p>Consultá si la etiqueta pide cuidado profesional, la prenda es delicada o estructurada, la mancha es antigua, ya pasó por secadora o plancha, o probaste productos sin resultado. En Aquabon recibimos prendas para evaluación de <Link href="/servicios/tintoreria">tintorería</Link> en Gascón 2189, Centro de Mar del Plata. Confirmamos proceso, plazo y precio después de revisarlas; ninguna mancha puede garantizarse sin esa evaluación.</p>
     <p>Si administrás un salón y necesitás resolver toallas, capas o textiles de trabajo de forma recurrente, consultá la propuesta de <Link href="/empresas/lavanderia-centros-de-estetica">lavandería para centros de estética</Link>. También podés comparar esta guía con las de <Link href="/blog/como-sacar-manchas-dificiles-de-la-ropa">manchas de aceite</Link> y <Link href="/blog/simbolos-de-lavado-de-la-ropa">símbolos de lavado</Link>.</p>
+    <p>Si la mancha está en una remera, una toalla o una funda de almohada, no hace falta tratarla aparte: entra con la ropa de la semana en el <Link href="/servicios/valet-de-ropa">valet de ropa en Mar del Plata</Link>, con la zona pretratada antes del lavado. Avisanos cuál es la prenda y qué producto era.</p>
 
     <LocalCta service="tintoreria" />
 

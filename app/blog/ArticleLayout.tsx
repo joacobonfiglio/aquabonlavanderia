@@ -84,7 +84,7 @@ export default function ArticleLayout({ title, description, slug, date, readingT
           <article className="article-body">{children}</article>
           <aside className="article-aside a-aside" aria-labelledby="aside-titulo">
             <div className="a-aside__img"><Img src={serviceImage} alt="" width={480} height={360} sizes="320px" /></div>
-            <p>¿Preferís no hacerlo en casa?</p>
+            <p>¿Preferís no arriesgar la prenda?</p>
             <h2 id="aside-titulo">{info.name} en Mar del Plata</h2>
             <span>{info.copy}</span>
             <WhatsAppLink className="btn btn--azul" message={info.message} ubicacion="blog_lateral" servicio={servicioFromPath(info.path)}><WhatsAppIcon />Consultar por WhatsApp</WhatsAppLink>

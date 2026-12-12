@@ -47,6 +47,7 @@ export default function Page(){const faqSchema={"@context":"https://schema.org",
 
   <h2 id="consulta">Cuándo conviene consultar en el centro de Mar del Plata</h2>
   <p>Si la etiqueta indica cuidado profesional, falta información, el tapado está estructurado o tiene manchas difíciles, podés llevarlo a Aquabon en Gascón 2189. En nuestra <Link href="/servicios/lavado-de-camperas-y-tapados">recepción de camperas y tapados</Link> revisamos cada prenda y confirmamos proceso, viabilidad, precio y plazo antes de aceptarla. Si requiere tratamiento especializado, coordinamos con el servicio correspondiente fuera del local.</p>
+  <p>Cuando la etiqueta marca el círculo de cuidado profesional, el camino es la <Link href="/servicios/tintoreria">tintorería en Mar del Plata</Link>: vos lo dejás en Aquabon, nosotros coordinamos el tratamiento y hacemos el seguimiento hasta que vuelve.</p>
   <p>Mandanos una foto de la etiqueta y del problema por WhatsApp para una orientación inicial. La decisión definitiva requiere ver la prenda. Si querés entender las opciones, leé <Link href="/blog/diferencia-entre-lavanderia-y-tintoreria">en qué se diferencian lavandería y tintorería</Link>.</p>
 
   <LocalCta service="camperas" />

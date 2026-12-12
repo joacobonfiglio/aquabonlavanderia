@@ -7,7 +7,7 @@ import Reviews from "./Reviews";
 import Img from "./Img";
 import { CareSymbol, PinIcon, WhatsAppIcon } from "./ui";
 import { Clothesline, Process, Ribbon, Waves } from "./Blocks";
-import { business, businessLinks, hours, hoursSentence, pickupZones, services } from "./site";
+import { SOUTH_ZONE_PATH, business, businessLinks, hours, hoursSentence, pickupZones, services, southZonesSentence } from "./site";
 
 // Cada opción abre una consulta de WhatsApp con el servicio ya elegido.
 const options = [
@@ -64,7 +64,7 @@ export default function Home() {
               <span className="h-hero__kicker">Lavandería y tintorería en Mar del Plata</span>
               <span className="h-hero__title"><span>Olvidate</span> <span>de lavar,</span> <span className="is-azul">nosotros</span> <span className="is-azul">nos ocupamos</span></span>
             </h1>
-            <p className="h-hero__lead">Valet, acolchados, zapatillas y tintorería. Traé tu ropa a {business.street} o consultá por retiro a domicilio. Te confirmamos importe y plazo antes de empezar.</p>
+            <p className="h-hero__lead">Valet, acolchados, zapatillas y tintorería. Traé tu ropa a {business.street}, a metros del centro, o pedí el retiro a domicilio en el centro y la zona sur. Te confirmamos importe y plazo antes de empezar.</p>
             <div className="h-hero__actions">
               <WhatsAppLink className="btn btn--azul btn--xl" message="Hola Aquabon, quiero consultar precio y plazo para lavar __. Mi barrio es __." ubicacion="hero" data-primary-cta=""><WhatsAppIcon />Consultar precio por WhatsApp</WhatsAppLink>
               <a className="btn btn--outline-light btn--xl" href="#pendiente">Elegir por prenda</a>
@@ -177,8 +177,10 @@ export default function Home() {
                 <p><PinIcon />Elegí tu barrio</p>
                 <span>{pickupZones.length} barrios</span>
               </div>
+              {/* Orden del registro (app/site.ts): centro, zona sur y después el resto. */}
+              <p className="h-zones__south"><Link className="link" href={SOUTH_ZONE_PATH}>Lavandería con retiro en la zona sur</Link>: {southZonesSentence}.</p>
               <ul className="h-zones__list" aria-label="Barrios con retiro y entrega">
-                {[...pickupZones].sort((a, b) => a.name.localeCompare(b.name, "es")).map(z => <li key={z.slug}>
+                {pickupZones.map(z => <li key={z.slug}>
                   <Link href={"/" + z.slug}>{z.name}</Link>
                 </li>)}
                 <li className="h-zones__other"><WhatsAppLink message="Hola Aquabon, estoy en __ y necesito lavar __. ¿Pueden retirar en mi dirección?" ubicacion="otras_zonas" servicio="retiro_y_entrega">¿Otro barrio? Consultanos</WhatsAppLink></li>

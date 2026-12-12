@@ -18,9 +18,12 @@ const faqs=[
   {question:"¿Una toallita atrapacolor reemplaza separar la ropa?",answer:"No. Puede capturar parte del tinte libre, pero no garantiza evitar una transferencia. La medida principal sigue siendo separar colores, identificar prendas nuevas o inestables y respetar la etiqueta."}
 ];
 
+// Plan SEO del 12/12/2026: title y description reescritos para ganar CTR (la guía estaba en
+// posición 7 a 11 con clics casi nulos). El H1 no cambia. Excepción autorizada a la regla del
+// " | Aquabon" al final: con el sufijo, estos titles pasan los 60 caracteres.
 export const metadata:Metadata={
-  title:"Cómo evitar que la ropa destiña | Aquabon",
-  description:"Cómo evitar que la ropa destiña: prueba de color, separación de cargas y qué hacer ante una transferencia. Guía de Aquabon en Mar del Plata.",
+  title:"Cómo evitar que la ropa destiña: 6 cuidados que funcionan",
+  description:"Por qué una prenda destiñe, cómo probarla antes del primer lavado y qué hacer si ya manchó otra ropa. Lo que vemos todos los días en el lavadero.",
   alternates:{canonical:path},
   openGraph:{title,description,type:"article",locale:"es_AR",url:path,publishedTime:"2026-10-11",images:[{url:illustration.image,width:1400,height:788,alt: illustration.alt}]}
 };
@@ -83,6 +86,7 @@ export default function Page(){
       <li><strong>Comprobá antes de secar.</strong><span>Si el color persiste, no aumentes temperatura ni combines blanqueadores. El cambio puede ser permanente.</span></li>
     </ol>
     <p>En prendas blancas puede existir un método distinto al de una prenda coloreada. No apliques lavandina por defecto: composición, acabados, costuras y etiqueta determinan qué producto es seguro.</p>
+    <p>Y si la prenda ya quedó manchada o apagada y ningún lavado la recupera, todavía hay una salida: si ya perdió el color, se puede teñir. Mirá el <Link href="/servicios/tenido-de-prendas">teñido de prendas en Mar del Plata</Link>: revisamos tejido y color para ver hasta dónde se puede llegar antes de aceptar el trabajo.</p>
 
     <h2 id="errores">Errores frecuentes</h2>
     <ul>

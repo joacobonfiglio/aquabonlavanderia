@@ -52,6 +52,7 @@ export default function Page() {
     <h2 id="mdp">Temporada en Mar del Plata: más ropa, menos tiempo</h2>
     <p>En verano la ropa de playa se multiplica: toallas para toda la familia, mallas, remeras, lonas, y si tenés un alquiler temporario, juegos completos que hay que dar vuelta entre huéspedes. Y la humedad no se va de vacaciones: lo que no se seca bien en el día termina con olor.</p>
     <p>Si en tu casa la ropa no se seca, en <Link href="/blog/como-secar-ropa-dentro-de-casa">cómo secar ropa dentro de casa sin olor a humedad</Link> te explicamos por qué. Si las manchas son de protector solar, arena o aceite, están en <Link href="/blog/como-sacar-manchas-dificiles-de-la-ropa">manchas difíciles</Link>. Y si alquilás, mirá <Link href="/blog/como-preparar-la-ropa-blanca-de-un-alquiler-temporario">cómo preparar la ropa blanca de un alquiler temporario</Link>.</p>
+    <p>Si vivís cerca de la playa no hace falta que cargues la bolsa hasta el local: pasamos a buscarla. Mirá cómo coordinamos la <Link href="/lavanderia-zona-sur-mar-del-plata">lavandería con retiro en la zona sur de Mar del Plata</Link>.</p>
 
     <h2 id="aquabon">Cómo lavamos la ropa de playa en Aquabon</h2>
     <ul>

@@ -1,4 +1,4 @@
-import { SITE_URL, business, hours, services, businessLinks, pickupZones, pickupZonesSentence } from "../site";
+import { SITE_URL, SOUTH_ZONE_PATH, business, hours, services, businessLinks, pickupZones, pickupZonesSentence, southZonesSentence } from "../site";
 import { guides, guidePillars, pillarOf, pillarPath } from "../guides";
 
 // /llms.txt: resumen en texto plano para asistentes de IA. Mismos datos que el resto de la web.
@@ -21,6 +21,7 @@ export function GET() {
     "",
     "## Barrios con retiro y entrega",
     ...pickupZones.map(z => `- [Lavandería en ${z.name}](${SITE_URL}/${z.slug})`),
+    `- [Lavandería con retiro en la zona sur](${SITE_URL}${SOUTH_ZONE_PATH}): agrupa ${southZonesSentence}.`,
     "",
     "## Servicios",
     ...services.map(s => `- [${s.name}](${SITE_URL}${s.href}): ${s.short}`),

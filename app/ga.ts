@@ -8,6 +8,7 @@ const byPath: Record<string, string> = {
   "/lavanderia-chauvin-mar-del-plata": "zona_chauvin",
   "/lavanderia-guemes-mar-del-plata": "zona_guemes",
   "/lavanderia-centro-mar-del-plata": "zona_centro",
+  "/lavanderia-zona-sur-mar-del-plata": "zona_sur",
   "/servicios/valet-de-ropa": "valet",
   "/servicios/lavado-de-acolchados": "acolchados",
   "/servicios/tintoreria": "tintoreria",

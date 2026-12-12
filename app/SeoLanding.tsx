@@ -52,7 +52,7 @@ export default function SeoLanding({ data }: { data: LandingData }) {
   const image = heroImages[data.path] ?? "/laundry-hero-v2.webp";
   const schema = {
     "@context": "https://schema.org", "@type": "Service", "@id": SITE_URL + data.path + "#service",
-    name: data.h1, description, url: SITE_URL + data.path,
+    name: data.h1, serviceType: data.h1.replace(" en Mar del Plata", ""), description, url: SITE_URL + data.path,
     provider: { "@id": SITE_URL + "/#business" },
     areaServed: { "@type": "City", name: "Mar del Plata" },
     ...(isBusiness ? { audience: { "@type": "BusinessAudience" } } : {}),

@@ -3,7 +3,7 @@ import WhatsAppLink from "./WhatsAppLink";
 import TrackedLink from "./TrackedLink";
 import { Waves } from "./Blocks";
 import { Brand, WhatsAppIcon } from "./ui";
-import { business, hours, services, businessLinks, mapsDirections, mapsEmbed, TRAKA_URL } from "./site";
+import { SOUTH_ZONE_PATH, business, hours, services, businessLinks, mapsDirections, mapsEmbed, TRAKA_URL } from "./site";
 
 export default function SiteFooter() {
   return <footer className="ftr">
@@ -55,6 +55,7 @@ export default function SiteFooter() {
           <ul>
             <li><Link href="/lavanderia-mar-del-plata">Lavandería en Mar del Plata</Link></li>
             <li><Link href="/lavanderia-centro-mar-del-plata">Lavandería en el centro</Link></li>
+            <li><Link href={SOUTH_ZONE_PATH}>Lavandería zona sur</Link></li>
             <li><Link href="/servicios/retiro-y-entrega-de-ropa">Retiro a domicilio y zonas</Link></li>
             <li><Link href="/blog">Guías para cuidar tu ropa</Link></li>
             <li><Link href="/nosotros">Nosotros</Link></li>
