@@ -11,6 +11,10 @@ export const business = {
   region: "Buenos Aires",
   country: "AR",
   address: "Gascón 2189, Mar del Plata",
+  // Referencias del local para el texto visible (ticket de barrios del 19/12/2026). No van en el
+  // JSON-LD: `streetAddress` tiene que coincidir letra por letra con la ficha de Google (NAP).
+  corner: "casi Entre Ríos",
+  landmark: "a tres cuadras de Av. Colón",
   phoneDisplay: "+54 9 223 560-7738",
   phoneE164: "+5492235607738",
   whatsappNumber: "5492235607738",
@@ -38,7 +42,7 @@ export const hours = [
 ];
 export const hoursSentence = "Lunes a viernes de 8:30 a 20:00 y sábados de 9:00 a 14:00";
 
-// Barrios con retiro y entrega. Centro, Güemes, Chauvin y La Perla los confirmó Joaco el 24/10/2026;
+// Barrios con retiro y entrega. Centro, Güemes, Chauvín y La Perla los confirmó Joaco el 24/10/2026;
 // los otros siete, con el plan de SEO del 07/11/2026. Costo y disponibilidad se coordinan en cada pedido.
 // Orden (plan SEO del 12/12/2026): primero el centro, después la zona sur y al final el resto. Es el
 // orden con el que se listan los barrios en la home, en /lavanderia-mar-del-plata y en el retiro.
@@ -50,7 +54,7 @@ export const pickupZones: { name: string; slug: string; area: PickupArea }[] = [
   { name: "Plaza Mitre", slug: "lavanderia-plaza-mitre-mar-del-plata", area: "centro" },
   { name: "Güemes", slug: "lavanderia-guemes-mar-del-plata", area: "centro" },
   { name: "La Perla", slug: "lavanderia-la-perla-mar-del-plata", area: "centro" },
-  { name: "Chauvin", slug: "lavanderia-chauvin-mar-del-plata", area: "centro" },
+  { name: "Chauvín", slug: "lavanderia-chauvin-mar-del-plata", area: "centro" },
   { name: "Playa Grande", slug: "lavanderia-playa-grande-mar-del-plata", area: "sur" },
   { name: "Stella Maris", slug: "lavanderia-stella-maris-mar-del-plata", area: "sur" },
   { name: "Los Troncos", slug: "lavanderia-los-troncos-mar-del-plata", area: "sur" },

@@ -64,7 +64,7 @@ export default function Home() {
               <span className="h-hero__kicker">Lavandería y tintorería en Mar del Plata</span>
               <span className="h-hero__title"><span>Olvidate</span> <span>de lavar,</span> <span className="is-azul">nosotros</span> <span className="is-azul">nos ocupamos</span></span>
             </h1>
-            <p className="h-hero__lead">Valet, acolchados, zapatillas y tintorería. Traé tu ropa a {business.street}, a metros del centro, o pedí el retiro a domicilio en el centro y la zona sur. Te confirmamos importe y plazo antes de empezar.</p>
+            <p className="h-hero__lead">Valet, acolchados, zapatillas y tintorería. Traé tu ropa a {business.street}, a metros del centro, o pedí el retiro a domicilio en once barrios, del norte al sur. Te confirmamos importe y plazo antes de empezar.</p>
             <div className="h-hero__actions">
               <WhatsAppLink className="btn btn--azul btn--xl" message="Hola Aquabon, quiero consultar precio y plazo para lavar __. Mi barrio es __." ubicacion="hero" data-primary-cta=""><WhatsAppIcon />Consultar precio por WhatsApp</WhatsAppLink>
               <a className="btn btn--outline-light btn--xl" href="#pendiente">Elegir por prenda</a>

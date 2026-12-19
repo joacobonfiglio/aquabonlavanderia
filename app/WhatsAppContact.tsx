@@ -3,20 +3,23 @@
 import { usePathname } from "next/navigation";
 import WhatsAppLink from "./WhatsAppLink";
 import { WhatsAppIcon } from "./ui";
+import { pickupZones } from "./site";
 
 const services: Record<string, string> = {
-  "lavanderia-guemes-mar-del-plata": "ropa y acolchados desde Güemes",
-  "lavanderia-chauvin-mar-del-plata": "ropa y acolchados desde Chauvin",
-  "lavanderia-la-perla-mar-del-plata": "ropa y acolchados desde La Perla",
   "valet-de-ropa": "el valet de ropa", "lavado-de-acolchados": "el lavado de un acolchado", tintoreria: "una prenda de tintorería", "limpieza-de-vestidos-de-fiesta": "la limpieza de un vestido de fiesta", planchado: "el servicio de planchado",
   "lavado-y-planchado-de-camisas": "el lavado y planchado de camisas", "tenido-de-prendas": "el teñido de una prenda", "arreglos-y-costura": "un arreglo de costura",
   "lavado-de-zapatillas": "el lavado de unas zapatillas", "lavado-de-camperas-y-tapados": "la limpieza de una campera o un tapado", "retiro-y-entrega-de-ropa": "retiro y entrega en mi zona",
 };
 
+// Las páginas de barrio tienen su propia barra fija (app/MobileCtaBar.tsx), con el retiro del
+// barrio y "Cómo llegar". Ahí el flotante sobra y tapa contenido, así que no se muestra.
+const barrioPaths = new Set(pickupZones.map(z => "/" + z.slug));
+
 // Botón flotante de WhatsApp: siempre visible, abajo a la derecha, en celular y en compu.
 // El mensaje cambia según la página. Los clics se registran en Analytics.tsx.
 export default function WhatsAppContact() {
   const pathname = usePathname();
+  if (pathname && barrioPaths.has(pathname.replace(/\/$/, "") || "/")) return null;
   const slug = pathname?.split("/").at(-1) || "";
   const service = services[slug];
   const isBusiness = pathname?.startsWith("/empresas");

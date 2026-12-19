@@ -5,7 +5,7 @@ import JsonLd from "./JsonLd";
 import CookieConsent from "./CookieConsent";
 import GoogleAnalyticsTag from "./GoogleAnalyticsTag";
 import { GA_ID, consentScript } from "./ga";
-import { SITE_URL, business, hours, pickupZones } from "./site";
+import { SITE_URL, business, businessLinks, hours, pickupZones, services } from "./site";
 import "./aquabon.css";
 import "./sections.css";
 
@@ -44,6 +44,16 @@ const businessSchema = {
     { "@type": "City", name: "Mar del Plata" },
     ...pickupZones.map(z => ({ "@type": "Place", name: `${z.name}, Mar del Plata` })),
   ],
+  // Catálogo de los 14 servicios que se ofrecen en cada barrio (ticket del 19/12/2026): los once
+  // de `services` más los tres de empresas que se piden por zona. Nombre y URL, sin precios.
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Servicios de Aquabon Lavandería y Tintorería",
+    itemListElement: [
+      ...services,
+      ...businessLinks.filter(b => ["/empresas/lavanderia-airbnb", "/empresas/lavado-de-uniformes", "/empresas/lavado-ropa-deportiva"].includes(b.href)),
+    ].map(s => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name, url: SITE_URL + s.href } })),
+  },
   hasMap: business.googleBusiness,
   // TODO(joaco): sumar acá Facebook, Apple Business Connect y Bing Places cuando estén dados de alta.
   sameAs: [business.instagram, business.googleBusiness],

@@ -5,7 +5,7 @@ Este es el documento de referencia de la web de Aquabon: identidad del negocio, 
 - **Responsable del proyecto:** Joaco.
 - **Diseño y desarrollo:** Traka (https://trakadigital.com).
 - **Producción:** https://www.aquabonlavanderia.com (Vercel, se publica desde `main`).
-- **Última actualización de este manual:** 12/12/2026.
+- **Última actualización de este manual:** 19/12/2026.
 
 **Regla para mantener este manual:** si cambia un dato del negocio, una regla o una decisión, se actualiza este archivo en el mismo PR que hace el cambio, y se suma una línea en el [historial de decisiones](#12-historial-de-decisiones).
 
@@ -38,12 +38,12 @@ Fuente única en el código: `app/site.ts`. **Nunca escribir estos datos a mano 
 |---|---|
 | Nombre oficial | **Aquabon Lavandería y Tintorería** (igual que la ficha de Google). En títulos se abrevia ` \| Aquabon`. |
 | Qué es | Lavandería y tintorería. Ofrecemos los dos servicios. |
-| Dirección | Gascón 2189, B7600FMQ Mar del Plata, Buenos Aires |
+| Dirección | Gascón 2189, B7600FMQ Mar del Plata, Buenos Aires. En el texto visible: **«Gascón 2189, casi Entre Ríos»** y **«a tres cuadras de Av. Colón»** (campos `corner` y `landmark` de `business`). En el `streetAddress` del JSON-LD va solo «Gascón 2189»: tiene que coincidir letra por letra con la ficha de Google. |
 | WhatsApp y teléfono | +54 9 223 560-7738 (`5492235607738`) |
 | Web | https://www.aquabonlavanderia.com |
 | Horario | Lunes a viernes de 8:30 a 20:00 y sábados de 9:00 a 14:00. Sin turno. |
 | Experiencia | Más de 10 años en el rubro |
-| Retiro y entrega | **Once barrios** (fuente única: `pickupZones` en `app/site.ts`): Centro, Güemes, Chauvin y La Perla (confirmados el 24/10/2026) y Playa Grande, Plaza Mitre, Stella Maris, Los Troncos, Parque Luro, Punta Mogotes y Constitución (plan de SEO del 07/11/2026). Cada barrio tiene un campo `area` (`centro`, `sur` o `norte`) y la lista está ordenada centro → sur → resto: ese es el orden con el que se listan en todo el sitio. Costo y disponibilidad se confirman en cada pedido. Para otras zonas: "consultanos". |
+| Retiro y entrega | **Once barrios** (fuente única: `pickupZones` en `app/site.ts`): Centro, Güemes, Chauvín y La Perla (confirmados el 24/10/2026) y Playa Grande, Plaza Mitre, Stella Maris, Los Troncos, Parque Luro, Punta Mogotes y Constitución (plan de SEO del 07/11/2026). Cada barrio tiene un campo `area` (`centro`, `sur` o `norte`) y la lista está ordenada centro → sur → resto: ese es el orden con el que se listan en todo el sitio. Costo y disponibilidad se confirman en cada pedido. Para otras zonas: "consultanos". |
 | Precios | **No se publican.** Se pasan por WhatsApp antes de que la persona deje la ropa. |
 | Ficha de Google | https://maps.google.com/?cid=16265134030335527067 (sin acortadores) |
 | Ubicación (pin de Google) | -38.0081341, -57.5480847 |
@@ -132,7 +132,9 @@ Frase de la home: **"Olvidate de lavar, nosotros nos ocupamos"**.
 
 ### Mensajes de WhatsApp precargados
 
-Empiezan con "Hola Aquabon," y piden lo que necesitamos para responder rápido, con `__` para completar: "Tengo __ prendas", "Es de __ plazas y el relleno es __". En empresas: rubro, prendas, cantidad y frecuencia.
+Empiezan con "Hola Aquabon,". En servicios y empresas piden lo que necesitamos para responder rápido, con `__` para completar: "Tengo __ prendas", "Es de __ plazas y el relleno es __"; en empresas, rubro, prendas, cantidad y frecuencia.
+
+**En las páginas de barrio no se usa `__`** (decisión del 19/12/2026: mucha gente no lo completa y confunde). Son mensajes cortos y cerrados, uno por servicio: "Hola Aquabon, estoy en {barrio}. Quiero consultar por {servicio}.". El único abierto es el de retiro, que termina en "Mi dirección es: " para que la persona escriba solo eso. Se arman solos en `app/neighborhoods.ts` (`pickupMessage` y `askMessage`): no se escriben a mano.
 
 ---
 
@@ -145,7 +147,7 @@ Empiezan con "Hola Aquabon," y piden lo que necesitamos para responder rápido, 
 | Servicios (11) | `/servicios/<slug>` | `app/ServiceLanding.tsx` (desde `SeoLanding` si la ruta empieza con `/servicios/`) |
 | Empresas | `/empresas` y 6 rubros en `/empresas/<slug>` | `app/SeoLanding.tsx` + `app/BusinessLanding.tsx` |
 | Lavandería en Mar del Plata | `/lavanderia-mar-del-plata` | `app/MdpLanding.tsx` |
-| Barrios (11) | `/lavanderia-<barrio>-mar-del-plata`, uno por cada entrada de `pickupZones` | `CentroLanding` (Centro) y `NeighborhoodLanding` (los otros diez) |
+| Barrios (11) | `/lavanderia-<barrio>-mar-del-plata`, uno por cada entrada de `pickupZones` | `app/NeighborhoodLanding.tsx`, la misma para los once (desde el 19/12/2026) |
 | Zona sur | `/lavanderia-zona-sur-mar-del-plata` | `app/lavanderia-zona-sur-mar-del-plata/page.tsx` (plantilla propia) |
 | Blog | `/blog` y 38 guías en `/blog/<slug>` | `app/blog/ArticleLayout.tsx` |
 | Temas del blog (6) | `/blog/tema/<tema>`, uno por cada entrada de `guidePillars` | `app/blog/TopicPage.tsx` |
@@ -184,7 +186,9 @@ Desde el 12/12/2026 se suman dos intenciones de zona: `/servicios/tintoreria` va
 | `app/blog/service-info.ts` | Servicio al que deriva cada guía (lateral y bloque local) |
 | `app/service-design.ts` | Diseño de cada servicio, frase sobre el título y guías relacionadas |
 | `app/BusinessLanding.tsx`, `app/empresas/*/page.tsx` y `app/empresas/airbnb-copy.ts` | Textos de empresas. `airbnb-copy.ts` es el contenido largo de la página de Airbnb (campo `longform` de `LandingData`, mismas secciones que las páginas de servicio) |
-| `app/neighborhoods.ts` y `app/LocalLanding.tsx` | Textos de barrios y del índice de zonas |
+| `app/neighborhoods.ts` | **Todo el contenido de los once barrios**: bajada, los 4 servicios destacados con su texto, retiro con calles reales, "por qué nos piden esto", preguntas, fotos (con `pendingAlt`), barrios vecinos y guías. También el catálogo de los 14 servicios que se enlazan desde cada barrio y los mensajes de WhatsApp |
+| `app/LocalLanding.tsx` | Metadatos y migas de los barrios (se arman desde `neighborhoods.ts`) y textos del índice de zonas |
+| `app/MobileCtaBar.tsx` | Barra fija inferior del celular en las páginas de barrio |
 | `app/seo-descriptions.ts` | Meta descriptions específicas por ruta |
 | `app/ga.ts` | Ruta → parámetro `servicio` de GA4. Tienen que estar los once barrios, `/lavanderia-mar-del-plata` y la zona sur: lo verifica `tests/content-registry.test.mjs` |
 | `app/sitemap.ts` | Fecha de última modificación por ruta (`dates`) |
@@ -222,9 +226,10 @@ Si `scripts/*.sh` da "Permission denied": `bash scripts/sites-env.sh -- bash scr
 - **Enlaces internos:** cada guía enlaza al menos un servicio y dos guías, y algún servicio o guía existente enlaza a la nueva.
 - Las guías apuntan a búsquedas con intención local o de contratar (precio, temporada, Mar del Plata, alquileres), no solo a dudas generales donde compiten diarios nacionales.
 - **Páginas de servicio:** H2 propios con las palabras que se buscan para ese servicio, mínimo 800 palabras de contenido propio (sin navegación, soga de servicios, tarjetas de guías ni footer) y los bloques compartidos siempre después del contenido propio. Los H2 y el texto largo van en `app/service-copy.ts`.
-- **Páginas de barrio:** al menos un 60% de contenido propio; no basta con cambiar el nombre del barrio. Title `Lavandería en {Barrio}, Mar del Plata | Aquabon`, H1 `Lavandería en {Barrio}`, intro con referencias reales del barrio, H2 `Retiro y entrega en {Barrio}`, H2 `Lo que más nos traen de {Barrio}`, tres preguntas propias, enlaces a tres servicios y a dos barrios vecinos, y `areaServed` del barrio en el schema.
+- **Páginas de barrio** (estructura del 19/12/2026): al menos un 60% de contenido propio; no basta con cambiar el nombre del barrio. Title `Lavandería en {Barrio} con retiro a domicilio | Aquabon` (el Centro conserva `Lavandería en el centro de Mar del Plata | Aquabon`), H1 `Lavandería en {Barrio}`, bajada con referencias reales del barrio, H2 `Qué lavamos en {Barrio}` con cuatro servicios y un CTA por tarjeta, H3 `Más servicios en {Barrio}` con los otros diez enlazados, H2 `Retiro y entrega en {Barrio}` con calles reales y franja de CTA, H2 `Por qué en {Barrio} nos piden esto`, H2 `Cómo funciona`, H2 `Preguntas frecuentes de {Barrio}` con tres o cuatro propias, el bloque del local, tres barrios vecinos y `areaServed` del barrio en el schema.
 - **Guías del blog:** vocabulario argentino (lavarropas, lavandina, campera, remera, acolchado, jean), contexto local de Mar del Plata en la intro y en un H2 (humedad, salitre, arena en verano, temporada de alquileres, secado en departamentos sin balcón), un enlace al servicio dentro del primer tercio con un anchor que incluya "en Mar del Plata", y el bloque `<LocalCta>` antes de las preguntas frecuentes. `Article` con `spatialCoverage` y `about`.
-- **Barrios del centro y del sur** (Centro, Plaza Mitre, Güemes, La Perla, Chauvin, Playa Grande, Stella Maris, Los Troncos y Punta Mogotes): el bloque de barrios cercanos enlaza solo a barrios del centro y del sur, y las cuatro del sur enlazan además a `/lavanderia-zona-sur-mar-del-plata`. Las del norte (Constitución y Parque Luro) se mantienen como están: no se renombran ni se borran sus URLs.
+- **Barrios vecinos:** cada barrio enlaza a los tres que indica su entrada en `app/neighborhoods.ts` (lista del ticket del 19/12/2026) y a `/lavanderia-mar-del-plata`. Playa Grande, Stella Maris, Los Troncos y Punta Mogotes enlazan además a `/lavanderia-zona-sur-mar-del-plata`. Desde el 19/12/2026 La Perla, Constitución y Parque Luro se tratan como zona norte y se enlazan entre sí: es la excepción a la regla del 12/12/2026, que pedía que los barrios del centro enlazaran solo a barrios del centro y del sur. **`/lavanderia-zona-norte-mar-del-plata` todavía no existe y no se enlaza** hasta que Joaco apruebe su ticket.
+- **Todos los barrios enlazan a los 14 servicios**: los 4 destacados, con tarjeta y CTA propio, y los otros 10 en la lista `Más servicios en {Barrio}`.
 - **Constitución:** Tintorería Constitución es cliente de Traka en ese barrio. La página de Aquabon no usa "tintorería" en el title, el H1 ni los H2 (`noDryCleaning` en `app/neighborhoods.ts`); se enfoca en lavandería, acolchados, valet y zapatillas.
 
 ---
@@ -291,6 +296,11 @@ El paso a paso completo está en el skill `.claude/skills/publicar-contenido/SKI
 
 | Fecha | Decisión |
 |---|---|
+| 19/12/2026 | **Reescritura de las once páginas de barrio** (ticket de Joaco). Una sola plantilla (`NeighborhoodLanding`, se borró `CentroLanding`), cuatro servicios destacados con un CTA de WhatsApp por tarjeta, los otros diez enlazados, retiro con calles reales y franja de CTA, "por qué nos piden esto", el bloque del local con «casi Entre Ríos» y barra fija en el celular en lugar del botón flotante. Detalle en `docs/seo-2026-12.md`. |
+| 19/12/2026 | **Mensajes de WhatsApp de barrio sin `__`:** cortos y cerrados, uno por servicio. El único abierto es el de retiro, que termina en "Mi dirección es: ". |
+| 19/12/2026 | **`hasOfferCatalog` con los 14 servicios** en el `DryCleaningOrLaundry` global, y `hasOfferCatalog` con los 4 servicios de la zona en el `Service` de cada barrio. |
+| 19/12/2026 | **Retiro "en once barrios, del norte al sur"** en la home y en la meta de `/servicios/tintoreria`, en lugar de "el centro y la zona sur". |
+| 19/12/2026 | **`/lavanderia-zona-norte-mar-del-plata` queda para un ticket aparte.** Hasta que Joaco lo apruebe no se crea ni se enlaza; La Perla, Constitución y Parque Luro quedan sin página de zona. |
 | 12/12/2026 | **Tanda de centro y zona sur.** La home, `/lavanderia-mar-del-plata` y `/servicios/tintoreria` nombran Gascón 2189 y "a metros del centro" en title, description y bajada. Los barrios se listan centro → sur → resto (campo `area` en `pickupZones`). Detalle en `docs/seo-2026-12.md`. |
 | 12/12/2026 | **Medición de los barrios:** faltaban en `byPath` (`app/ga.ts`) siete barrios, `/lavanderia-mar-del-plata` y la zona sur, así que sus clics a WhatsApp iban sin el parámetro `servicio`. Se completó el mapa y un test nuevo lo verifica contra `pickupZones`. |
 | 12/12/2026 | **Landing nueva `/lavanderia-zona-sur-mar-del-plata`**, con texto propio, para "lavandería zona sur mar del plata", "lavadero zona sur" y "tintorería zona sur". Agrupa Playa Grande, Stella Maris, Los Troncos y Punta Mogotes. No compite por "lavandería mar del plata". |
@@ -338,7 +348,10 @@ El paso a paso completo está en el skill `.claude/skills/publicar-contenido/SKI
 
 | Pendiente | Quién | Dónde va |
 |---|---|---|
-| **Calles de referencia y franjas de retiro por barrio** (tabla que Joaco iba a pasar aparte en la tanda del 12/12/2026). Hasta tenerla, ninguna página inventa calles ni distancias | Joaco confirma | `app/neighborhoods.ts` (`TODO(joaco)`) |
+| **Franjas y días de recorrido por barrio.** Las calles de referencia llegaron con el ticket del 19/12/2026 y ya están publicadas; faltan los días y las franjas, así que ninguna página promete un recorrido fijo | Joaco confirma | `app/neighborhoods.ts` (`TODO(joaco)`) |
+| **Tres fotos propias por barrio** (33 en total). Cada slot ya existe con el `alt` que va a llevar la foto en `pendingAlt`; mientras tanto se usa una imagen del banco con su `alt` real | Joaco | `public/blog/` y `photos` en `app/neighborhoods.ts` |
+| **Aprobar `/lavanderia-zona-norte-mar-del-plata`** (La Perla, Constitución y Parque Luro), con contenido propio. Hasta entonces no se crea ni se enlaza | Joaco confirma | Ticket aparte |
+| **Pasar el Rich Results Test** de las once páginas de barrio sobre la vista previa (desde el contenedor no se llega a google.com) | Joaco | Search Console / Rich Results Test |
 | **Confirmar si se suma algún barrio más del sur** a `/lavanderia-zona-sur-mar-del-plata` | Joaco confirma | `app/site.ts` (`area: "sur"`) y la landing (`TODO(joaco)`) |
 | **Verificar en producción** que `aquabonlavanderia.com` (sin www) redirige con 301/308 al dominio con www: desde el contenedor no se puede alcanzar el dominio | Joaco o deploy | `curl -I https://aquabonlavanderia.com/` |
 | **Solicitar indexación** de `/lavanderia-zona-sur-mar-del-plata` y revalidación de la home, `/lavanderia-mar-del-plata`, `/servicios/tintoreria`, `/servicios/valet-de-ropa` y las cuatro guías reescritas | Joaco | Search Console |

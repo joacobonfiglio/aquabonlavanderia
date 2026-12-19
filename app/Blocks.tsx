@@ -27,11 +27,13 @@ export function Ribbon({ words }: { words: string[] }) {
 }
 
 // Hero oscuro para páginas internas: miga, kicker, H1 grande, foto con chip flotante y olas.
-export function PageHero({ crumbs, kicker, title, lead, actions, image, chip, facts = true }: {
+export function PageHero({ crumbs, kicker, title, lead, actions, image, chip, facts = true, compact = false }: {
   crumbs: Crumb[]; kicker: string; title: string; lead: string; actions: ReactNode;
   image?: { src: string; alt: string }; chip?: { symbol?: CareSymbolName; text: string }; facts?: boolean;
+  // `compact` achica el hero en el celular para que los dos botones entren sin scroll (375 px).
+  compact?: boolean;
 }) {
-  return <section className="p-hero" aria-labelledby="page-titulo" data-cta-zone="">
+  return <section className={"p-hero" + (compact ? " p-hero--compact" : "")} aria-labelledby="page-titulo" data-cta-zone="">
     <div className="wrap">
       <div className="p-hero__crumbs"><Breadcrumbs items={crumbs} /></div>
       <div className={"p-hero__grid" + (image ? "" : " p-hero__grid--solo")}>
