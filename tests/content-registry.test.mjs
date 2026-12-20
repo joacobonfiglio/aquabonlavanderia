@@ -21,7 +21,7 @@ test("guías: registro, página, imagen, pilar del blog y fecha del sitemap", as
   const problems = [];
   const { guidePillars } = await import(root + "app/guides.ts");
   const clusters = new Set(guidePillars.flatMap(t => t.clusters));
-  const sitemap = read("app/sitemap.ts");
+  const sitemap = read("app/updated.ts");
   const seen = new Set();
   for (const g of guides) {
     const p = msg => problems.push(`${g.href}: ${msg}`);
@@ -34,7 +34,7 @@ test("guías: registro, página, imagen, pilar del blog y fecha del sitemap", as
     else if (!manifest[g.image]) p(`la imagen no tiene variantes optimizadas: corré node scripts/optimize-images.mjs`);
     if (!clusters.has(g.cluster)) p(`el cluster "${g.cluster}" no está en ningún pilar (guidePillars en app/guides.ts)`);
     for (const t of g.tags ?? []) if (!guidePillars.some(x => x.id === t)) p(`etiqueta inexistente: "${t}" (tiene que ser el id de un tema de guidePillars)`);
-    if (!sitemap.includes(`"${g.href}"`)) p("falta su fecha en app/sitemap.ts");
+    if (!sitemap.includes(`"${g.href}"`)) p("falta su fecha en app/updated.ts");
     if (g.description.length > 200) p(`description de la tarjeta muy larga (${g.description.length})`);
   }
   if (new Set(guides.map(g => g.title)).size !== guides.length) problems.push("hay títulos de guía repetidos");

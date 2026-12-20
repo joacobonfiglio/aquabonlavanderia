@@ -18,16 +18,9 @@ type Area = {
   nearby: string;        // por qué Aquabon le sirve a ese barrio, en una frase verificable
 };
 
-export const areas: Record<string, Area> = {
-  ...Object.fromEntries(Object.entries(neighborhoods).map(([slug, n]) => [slug, { name: n.name, crumb: n.name, title: n.title, description: n.description, intro: n.intro, nearby: n.focus, h1: n.h1 }])),
-  "lavanderia-centro-mar-del-plata": {
-    name: "el centro de Mar del Plata", crumb: "Centro",
-    title: "Lavandería en el centro de Mar del Plata | Aquabon",
-    description: "Lavandería en el centro de Mar del Plata: Aquabon está en Gascón 2189. Valet de ropa, acolchados y tintorería. Consultá horarios y servicios.",
-    intro: `Estamos en ${business.street}, en el centro. Podés traer la ropa de la semana, un acolchado o esa prenda que te da dudas, y te orientamos en el mostrador.`,
-    nearby: `Estamos en ${business.street}. Podés abrir la ruta en el mapa y consultar antes de venir. Horario: ${hoursSentence.toLowerCase()}.`,
-  },
-};
+export const areas: Record<string, Area> = Object.fromEntries(
+  Object.entries(neighborhoods).map(([slug, n]) => [slug, { name: n.name, crumb: n.name, title: n.title, description: n.description, intro: n.lead, nearby: n.pickup, h1: n.h1 }]),
+);
 
 const commonItems = [
   { title: "Valet de ropa", copy: "Lavado, secado y doblado de la ropa de todos los días." },
@@ -67,7 +60,7 @@ export function localData(kind: "general" | keyof typeof areas | string): Landin
       items: commonItems,
       steps: [{ title: "Contanos qué tenés", copy: "Elegí el servicio o mandanos una foto por WhatsApp." }, { title: "Nos la dejás", copy: `En ${business.street} o, si estás en una zona con retiro, la pasamos a buscar.` }, { title: "Te avisamos", copy: "Te escribimos cuando el pedido está listo." }],
       faqs: commonFaqs,
-      related: [{ label: "Lavandería en el Centro de Mar del Plata", href: "/lavanderia-centro-mar-del-plata" }, ...Object.entries(neighborhoods).map(([slug, n]) => ({ label: `Lavandería en ${n.name}`, href: "/" + slug })), ...commonRelated],
+      related: [...Object.entries(neighborhoods).map(([slug, n]) => ({ label: `Lavandería en ${n.name}`, href: "/" + slug })), ...commonRelated],
       showLocation: true,
     };
   }

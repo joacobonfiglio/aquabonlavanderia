@@ -11,6 +11,7 @@ import { servicioFromPath } from "../ga";
 import Img from "../Img";
 import { Clothesline, GuideCards, Waves } from "../Blocks";
 import { guides, pillarsOfGuide, pillarPath } from "../guides";
+import { updatedOn } from "../updated";
 import { serviceInfo, type ServiceKey } from "./service-info";
 
 type ArticleLayoutProps = {
@@ -21,7 +22,7 @@ type ArticleLayoutProps = {
   readingTime: string;
   cluster: string;
   image?: string;
-  // Fecha de la última revisión real del contenido (AAAA-MM-DD). Si falta, dateModified usa `date`.
+  // Respaldo de la fecha de revisión (AAAA-MM-DD) para una guía que no esté en `app/updated.ts`.
   updated?: string;
   service?: ServiceKey;
   children: ReactNode;
@@ -40,10 +41,17 @@ export default function ArticleLayout({ title, description, slug, date, readingT
   // Temas de la guía: el principal arma las migas de pan; todos se muestran como etiquetas y van al schema.
   const topics = entry ? pillarsOfGuide(entry) : [];
   const mainTopic = topics[0];
-  const displayDate = new Intl.DateTimeFormat("es-AR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${date}T12:00:00Z`));
+  const fecha = (d: string) => new Intl.DateTimeFormat("es-AR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${d}T12:00:00Z`));
+  const displayDate = fecha(date);
+  // Fecha de la última revisión (estrategia SEO local y AEO del 20/12/2026). Fuente única:
+  // `app/updated.ts`, el mismo mapa que usa el `lastModified` del sitemap, así que la fecha visible y
+  // la del sitemap no pueden divergir. El prop `updated` queda como respaldo para una guía que no esté
+  // en el mapa. Se muestra solo si la guía se revisó después de publicarse.
+  const revisedIso = updatedOn(path) ?? updated ?? null;
+  const revised = revisedIso && revisedIso !== date ? revisedIso : null;
   const schema = {
     "@context": "https://schema.org", "@type": "Article", headline: title, description,
-    datePublished: date, dateModified: updated ?? date, inLanguage: "es-AR",
+    datePublished: date, dateModified: revisedIso ?? date, inLanguage: "es-AR",
     mainEntityOfPage: SITE_URL + path,
     ...(image ? { image: SITE_URL + image } : {}),
     // Las guías se escriben desde Mar del Plata y para quien vive acá: el schema lo dice.
@@ -71,7 +79,7 @@ export default function ArticleLayout({ title, description, slug, date, readingT
               <p className="h-hero__kicker">{mainTopic ? <Link href={pillarPath(mainTopic.id)}>Guía de {mainTopic.label}</Link> : <>Guía de {sentence(cluster).toLowerCase()}</>}</p>
               <h1 id="page-titulo">{title}</h1>
               <p className="p-hero__lead">{description}</p>
-              <div className="a-meta"><time dateTime={date}>{displayDate}</time><span>{sentence(readingTime)}</span><span>Aquabon, Mar del Plata</span></div>
+              <div className="a-meta"><time dateTime={date}>{displayDate}</time>{revised ? <span>Actualizada el <time dateTime={revised}>{fecha(revised)}</time></span> : null}<span>{sentence(readingTime)}</span><span>Aquabon, Mar del Plata</span></div>
               {topics.length ? <ul className="a-tags" aria-label="Temas de esta guía">{topics.map(t => <li key={t.id}><Link href={pillarPath(t.id)}>{t.name}</Link></li>)}</ul> : null}
             </div>
             <div className="p-hero__media"><div className="p-hero__photo"><Img src={heroImage} alt={entry?.alt ?? title} width={1400} sizes="(max-width: 960px) 92vw, 520px" priority /></div></div>

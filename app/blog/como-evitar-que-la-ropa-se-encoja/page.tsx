@@ -9,6 +9,9 @@ const illustration = guide("como-evitar-que-la-ropa-se-encoja");
 const title="Cómo evitar que la ropa se encoja al lavarla";
 const description="Cómo interpretar la etiqueta, elegir temperatura, ciclo y secado, y cuidar algodón, lana y prendas mixtas para reducir el riesgo de encogimiento.";
 const path="/blog/como-evitar-que-la-ropa-se-encoja";
+// Bloque local propio de esta guía (estrategia SEO local y AEO del 20/12/2026): en lugar del texto
+// genérico del servicio, deriva al servicio con el caso concreto del tema y su mensaje de WhatsApp.
+const whatsapp = "Hola Aquabon, se me encogió una prenda al lavarla. Les mando una foto de la prenda y de la etiqueta.";
 const faqs=[
   {question:"¿El agua caliente encoge toda la ropa?",answer:"No todos los tejidos reaccionan igual, pero una temperatura superior a la permitida aumenta el riesgo en fibras y construcciones sensibles. Elegí siempre la temperatura máxima indicada en la etiqueta, no una regla general basada solamente en el material."},
   {question:"¿La secadora puede encoger la ropa?",answer:"Sí, el calor y la acción mecánica pueden cambiar tamaño y forma. Usala únicamente cuando el símbolo de secado lo permita y seleccioná la intensidad indicada. Si hay dudas, secá al aire con la forma adecuada para la prenda."},
@@ -65,7 +68,7 @@ export default function Page(){const faqSchema={"@context":"https://schema.org",
   <h2>Cuando preferís delegar el lavado</h2>
   <p>En Aquabon revisamos material, etiqueta y estado general antes de confirmar el <Link href="/servicios/valet-de-ropa">valet de ropa</Link> o derivar una prenda a <Link href="/servicios/tintoreria">tintorería</Link>. Podés acercarte a Gascón 2189, en el centro de Mar del Plata. Para símbolos específicos, consultá también nuestra <Link href="/blog/simbolos-de-lavado-de-un-acolchado">guía para leer etiquetas de cuidado</Link>.</p>
 
-  <LocalCta service="valet" />
+  <LocalCta service="valet" message={whatsapp}>Si estás en Mar del Plata, dejanos la bolsa de la semana y nos ocupamos de lo que suele encoger: la lana, el algodón sin prelavar y las prendas mezcla se lavan a la temperatura que pide la etiqueta y se secan sin calor de más. Si una prenda ya se encogió, mandanos una foto de la prenda y de la etiqueta por WhatsApp y te decimos hasta dónde se puede recuperar, antes de que la des por perdida.</LocalCta>
 
   <h2>Preguntas frecuentes</h2>{faqs.map(f=><div key={f.question}><h3>{f.question}</h3><p>{f.answer}</p></div>)}
   <section className="article-sources"><strong>Fuentes técnicas consultadas</strong><p><a href="https://www.ginetex.net/gb/labelling/care-symbols.asp" target="_blank" rel="noreferrer">GINETEX: símbolos y niveles de lavado y secado</a> y <a href="https://www.woolmark.com/care/how-to-wash-wool-sweater/" target="_blank" rel="noreferrer">Woolmark: lavado y secado de sweaters de lana</a>.</p></section>

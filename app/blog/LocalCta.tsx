@@ -2,7 +2,7 @@ import Link from "next/link";
 import WhatsAppLink from "../WhatsAppLink";
 import { WhatsAppIcon } from "../ui";
 import { servicioFromPath } from "../ga";
-import { pickupZonesShort } from "../site";
+import { business, hoursSentence, pickupZonesShort } from "../site";
 import { serviceInfo, type ServiceKey } from "./service-info";
 
 // Bloque fijo de todas las guías, antes de las preguntas frecuentes (plan de SEO del 07/11/2026).
@@ -18,6 +18,6 @@ export default function LocalCta({ service, message, children }: { service: Serv
       <WhatsAppLink className="btn btn--azul" message={message ?? info.message} ubicacion="guia" servicio={servicioFromPath(info.path)}><WhatsAppIcon />Consultar por WhatsApp</WhatsAppLink>
       <Link className="link" href={info.path}>{info.name} en Mar del Plata</Link>
     </p>
-    <p className="article-local__zonas">Estamos en Gascón 2189 y retiramos en {pickupZonesShort}. <Link className="link" href="/lavanderia-mar-del-plata">Ver todos los barrios donde retiramos</Link>.</p>
+    <p className="article-local__zonas">Estamos en {business.street}, {business.corner}, {hoursSentence.charAt(0).toLowerCase() + hoursSentence.slice(1)}, y retiramos en {pickupZonesShort}. <Link className="link" href="/lavanderia-mar-del-plata">Ver todos los barrios donde retiramos</Link>.</p>
   </section>;
 }

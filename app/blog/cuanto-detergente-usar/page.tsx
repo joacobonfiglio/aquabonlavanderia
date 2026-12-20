@@ -9,6 +9,9 @@ const illustration = guide("cuanto-detergente-usar");
 const title="Cuánto detergente usar en el lavarropas";
 const description="Una guía para ajustar la dosis según el producto, el tamaño de la carga, la suciedad y el agua, sin dejar residuos ni lavar de menos.";
 const path="/blog/cuanto-detergente-usar";
+// Bloque local propio de esta guía (estrategia SEO local y AEO del 20/12/2026): en lugar del texto
+// genérico del servicio, deriva al servicio con el caso concreto del tema y su mensaje de WhatsApp.
+const whatsapp = "Hola Aquabon, quería consultar por el valet de ropa. Les mando el detalle de lo que tengo para lavar.";
 const faqs=[
   {question:"¿Cuánto detergente hay que poner en el lavarropas?",answer:"No existe una cantidad universal. Empezá por la dosis del envase para tu tamaño de carga y ajustala únicamente según la suciedad, la dureza del agua, la concentración del producto y las instrucciones del lavarropas."},
   {question:"¿Más espuma significa que la ropa queda más limpia?",answer:"No. La espuma no mide por sí sola la limpieza. Un exceso puede dificultar el enjuague, alargar algunos ciclos y dejar residuos en la ropa o en el equipo."},
@@ -97,7 +100,7 @@ export default function Page(){
     <p>En lugar de buscar una cifra universal, seguí este orden: <strong>envase del detergente → tamaño y suciedad de la carga → dureza del agua → manual del lavarropas → resultado del enjuague</strong>. Si cambiás de marca, concentración o formato, volvé a leer la tabla.</p>
     <p>Si preferís resolver el lavado cotidiano sin calcular cada carga, en Aquabon podés consultar el <Link href="/servicios/valet-de-ropa">servicio de valet de ropa</Link>. Estamos en Gascón 2189, en el centro de Mar del Plata, y también podés preguntar por <Link href="/servicios/retiro-y-entrega-de-ropa">retiro y entrega</Link> según zona y disponibilidad.</p>
 
-    <LocalCta service="valet" />
+    <LocalCta service="valet" message={whatsapp}>Si estás en Mar del Plata, la dosis deja de ser tu problema: medimos el detergente según el tamaño de la carga y el tejido, y enjuagamos hasta que no queda residuo, que es lo que deja la ropa áspera y con olor cuando se seca puertas adentro. Traenos la bolsa a Gascón 2189 o pedí el retiro a domicilio y te la devolvemos lavada, seca y doblada.</LocalCta>
 
     <h2>Preguntas frecuentes</h2>{faqs.map(f=><div key={f.question}><h3>{f.question}</h3><p>{f.answer}</p></div>)}
     <section className="article-sources"><strong>Fuentes técnicas consultadas</strong><p><a href="https://www.cleaninginstitute.org/cleaning-tips/clothes/laundry-basics" target="_blank" rel="noreferrer">American Cleaning Institute: fundamentos del lavado</a>, <a href="https://www.cleaninginstitute.org/cleaning-tips/clothes/laundry-products-and-detergents" target="_blank" rel="noreferrer">ACI: productos y detergentes</a>, <a href="https://producthelp.whirlpool.com/Laundry/Washers/Product_Info/Washer_Product_Assistance/HE_Detergent_use_in_a_Washer" target="_blank" rel="noreferrer">Whirlpool: uso de detergente HE</a> y <a href="https://www.lg.com/us/support/help-library/lg-washing-machine-troubleshooting-laundry-detergent-residue-CT10000012-20154755889312" target="_blank" rel="noreferrer">LG: residuos de detergente</a>.</p></section>

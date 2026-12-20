@@ -31,7 +31,11 @@ export type ServiceSection = {
 
 export type ServiceCopy = {
   // H2 que reemplazan a los genéricos de la plantilla.
-  headings: { incluye: string; prendas: string; proceso: string; faq: string; otros: string; guias: string };
+  headings: { incluye: string; prendas: string; proceso: string; faq: string; otros: string; guias: string; datos: string };
+  // Primera oración de la respuesta citable (bloque de datos, app/ServiceFacts.tsx): qué hacemos y
+  // para qué prendas. El resto de la respuesta (dirección, horario, retiro y cómo pedir) lo arma el
+  // componente desde app/site.ts, así que no se repite acá.
+  answer: string;
   // Secciones propias, antes de los bloques compartidos.
   sections?: ServiceSection[];
 };
@@ -40,7 +44,9 @@ const ZONAS_NOTE = "Retiramos y entregamos en once barrios de Mar del Plata. Man
 
 export const serviceCopy: Record<string, ServiceCopy> = {
   "lavado-de-acolchados": {
+    answer: "Lavamos y secamos acolchados, cubrecamas y frazadas en máquinas de 15 kg, después de revisar el relleno, el tejido y las costuras de cada pieza.",
     headings: {
+      datos: "Dónde lavar un acolchado en Mar del Plata: datos del servicio",
       incluye: "Qué hacemos con tu acolchado, paso por paso",
       prendas: "Antes de aceptar el acolchado, lo revisamos",
       proceso: "Cómo coordinás el lavado de tu acolchado",
@@ -130,7 +136,9 @@ export const serviceCopy: Record<string, ServiceCopy> = {
   },
 
   tintoreria: {
+    answer: "Recibimos sacos, trajes, vestidos, tapados y prendas con etiqueta de cuidado profesional: las revisamos en el mostrador y, cuando necesitan limpieza en seco, coordinamos el tratamiento y el seguimiento.",
     headings: {
+      datos: "Tintorería en Gascón 2189: horario, retiro y cómo pedir",
       incluye: "Qué pasa con tu prenda desde que la dejás",
       prendas: "Sacos, vestidos, tapados: se decide prenda por prenda",
       proceso: "Cómo dejás una prenda en la tintorería",
@@ -186,7 +194,9 @@ export const serviceCopy: Record<string, ServiceCopy> = {
   },
 
   "lavado-de-camperas-y-tapados": {
+    answer: "Lavamos camperas livianas, camperas de pluma, abrigos y tapados de paño o lana, mirando etiqueta, forro, relleno, cierres y manchas antes de empezar.",
     headings: {
+      datos: "Camperas y tapados: dónde traerlos, horario y retiro",
       incluye: "Qué miramos en una campera o un tapado",
       prendas: "Campera liviana, de pluma o tapado de paño: no es lo mismo",
       proceso: "Cómo dejás tu abrigo",
@@ -235,7 +245,9 @@ export const serviceCopy: Record<string, ServiceCopy> = {
   },
 
   "limpieza-de-vestidos-de-fiesta": {
+    answer: "Limpiamos vestidos de fiesta, de madrina y de novia revisando tejido, forro, apliques y manchas antes de elegir el tratamiento.",
     headings: {
+      datos: "Vestidos de fiesta: dónde traerlo, horario y retiro",
       incluye: "Qué revisamos en un vestido antes de tocarlo",
       prendas: "Capas, forro, apliques y manchas",
       proceso: "Cómo dejás tu vestido",
@@ -267,7 +279,9 @@ export const serviceCopy: Record<string, ServiceCopy> = {
   },
 
   "lavado-de-zapatillas": {
+    answer: "Limpiamos zapatillas de lona, cuero, gamuza y tejidos técnicos por partes y según el material de cada par, y las secamos sin calor de más.",
     headings: {
+      datos: "Lavado de zapatillas: dónde dejarlas, horario y retiro",
       incluye: "Qué hacemos con tu par",
       prendas: "El material cambia todo el cuidado",
       proceso: "Cómo nos dejás las zapatillas",
@@ -320,7 +334,9 @@ export const serviceCopy: Record<string, ServiceCopy> = {
   },
 
   "tenido-de-prendas": {
+    answer: "Teñimos prendas para recuperar un color apagado o cambiarlo, después de revisar la fibra, las costuras y los accesorios para saber hasta dónde se puede llegar.",
     headings: {
+      datos: "Teñido de prendas: dónde traerla, horario y retiro",
       incluye: "Qué hacemos antes de teñir",
       prendas: "Recuperar un color o cambiarlo",
       proceso: "Cómo consultás por un teñido",
@@ -353,7 +369,9 @@ export const serviceCopy: Record<string, ServiceCopy> = {
   },
 
   "valet-de-ropa": {
+    answer: "El valet es lavar, secar y doblar la ropa de todos los días en un solo pedido: remeras, ropa interior, jeans, toallas y sábanas, sin separarlas prenda por prenda.",
     headings: {
+      datos: "Datos del valet: dónde dejar la bolsa, horario y retiro",
       incluye: "Qué resolvemos con el valet",
       prendas: "Qué ropa entra en la bolsa y qué va aparte",
       proceso: "De tu bolsa al aviso de WhatsApp",
@@ -409,7 +427,9 @@ export const serviceCopy: Record<string, ServiceCopy> = {
   },
 
   "retiro-y-entrega-de-ropa": {
+    answer: "Pasamos a buscar la bolsa por tu casa y te la devolvemos lavada: la ropa de la semana, los acolchados y las prendas de tintorería se coordinan en el mismo pedido.",
     headings: {
+      datos: "Retiro y entrega: zonas, horario y cómo coordinarlo",
       incluye: "Cómo funciona el retiro",
       prendas: "Qué podemos pasar a buscar",
       proceso: "Cómo coordinás un retiro",
@@ -432,7 +452,9 @@ export const serviceCopy: Record<string, ServiceCopy> = {
   },
 
   planchado: {
+    answer: "Planchamos camisas, pantalones de vestir, polleras, blusas y vestidos lisos, por prenda o por cantidad, con o sin lavado.",
     headings: {
+      datos: "Planchado: dónde dejar las prendas, horario y retiro",
       incluye: "Qué prendas planchamos",
       prendas: "Solo planchado, o lavado y planchado",
       proceso: "Cómo dejás tus prendas para planchar",
@@ -482,7 +504,9 @@ export const serviceCopy: Record<string, ServiceCopy> = {
   },
 
   "lavado-y-planchado-de-camisas": {
+    answer: "Lavamos y planchamos camisas de vestir y de trabajo en el mismo pedido, con el cuello y los puños terminados y listas para colgar.",
     headings: {
+      datos: "Camisas: dónde dejarlas, horario y retiro a domicilio",
       incluye: "Qué revisamos en cada camisa",
       prendas: "Cuello, puños, axilas y tejido",
       proceso: "Cómo dejás tus camisas",
@@ -532,7 +556,9 @@ export const serviceCopy: Record<string, ServiceCopy> = {
   },
 
   "arreglos-y-costura": {
+    answer: "Hacemos dobladillos, ajustes de talle, cambios de cierre y reparaciones, en el mismo mostrador donde dejás la ropa para lavar.",
     headings: {
+      datos: "Arreglos y costura: dónde traerla, horario y retiro",
       incluye: "Qué arreglos hacemos",
       prendas: "Qué revisamos antes de confirmar un arreglo",
       proceso: "Cómo consultás por un arreglo",
