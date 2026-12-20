@@ -5,7 +5,7 @@ export const seoDescriptions: Record<string, string> = {
   "/servicios/retiro-y-entrega-de-ropa": "Lavandería a domicilio en Mar del Plata: retiramos y entregamos en once barrios. Consultá por ropa y acolchados, costo y disponibilidad.",
   "/servicios/valet-de-ropa": "Valet de ropa en Mar del Plata: lavado, secado y doblado en Aquabon, Gascón 2189. Consultá precio, plazo y retiro y entrega por WhatsApp.",
   "/servicios/lavado-de-acolchados": "Lavado de acolchados en Mar del Plata: plumas, sintéticos, frazadas y cubrecamas, en todos los tamaños. Con retiro y entrega a domicilio.",
-  "/servicios/tintoreria": "Sacos, trajes, vestidos y tapados en Gascón 2189, a metros del centro. Revisamos cada prenda y te avisamos por WhatsApp. Retiro en once barrios.",
+  "/servicios/tintoreria": "Sacos, trajes, vestidos y tapados en Gascón 2189, a 3 cuadras de Colón. Retiro a domicilio en once barrios y presupuesto por WhatsApp.",
   "/servicios/planchado": "Servicio de planchado en Mar del Plata. En Aquabon recibimos camisas y otras prendas, revisamos su tejido y avisamos por WhatsApp cuando están listas.",
   "/servicios/lavado-y-planchado-de-camisas": "Lavado y planchado de camisas en Mar del Plata, con recepción en Gascón 2189. Evaluamos tejido, manchas y etiqueta antes de confirmar precio y plazo.",
   "/servicios/tenido-de-prendas": "Teñido de ropa en Mar del Plata. Revisamos tejido y color para recuperar o cambiar el tono de tu prenda. Mandanos una foto por WhatsApp.",

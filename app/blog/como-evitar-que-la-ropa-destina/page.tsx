@@ -9,6 +9,9 @@ const illustration = guide("como-evitar-que-la-ropa-destina");
 const title="Cómo evitar que la ropa destiña al lavarla";
 const description="Cómo detectar una prenda con color inestable, separar la carga y actuar si ya hubo transferencia de tinte sin empeorar el problema.";
 const path="/blog/como-evitar-que-la-ropa-destina";
+// Bloque local propio de esta guía (estrategia SEO local y AEO del 20/12/2026): en lugar del texto
+// genérico del servicio, deriva al servicio con el caso concreto del tema y su mensaje de WhatsApp.
+const whatsapp = "Hola Aquabon, una prenda destiñó sobre otra ropa. Les mando una foto de las prendas y de la etiqueta.";
 const faqs=[
   {question:"¿Cómo saber si una prenda destiñe?",answer:"Revisá primero la etiqueta. Si es lavable y tenés dudas, probá una costura interior con la solución y el método indicados por el producto de lavado: si el paño blanco toma color o la zona cambia, lavá la prenda por separado."},
   {question:"¿La ropa nueva se debe lavar separada?",answer:"Las prendas nuevas de colores intensos pueden liberar exceso de tinte durante los primeros lavados. Si no conocés su estabilidad, lavalas solas o con colores muy similares, siempre según la etiqueta."},
@@ -101,7 +104,7 @@ export default function Page(){
     <h2>Cuándo conviene pedir ayuda</h2>
     <p>Consultá si la etiqueta prohíbe el lavado, la prenda combina colores y materiales, una costura interior transfiere mucho tinte, ya hubo una transferencia importante o el textil requiere cuidado profesional. En Aquabon recibimos prendas en Gascón 2189, Centro de Mar del Plata, y evaluamos el <Link href="/servicios/tintoreria">servicio de tintorería</Link> cuando corresponde. Para ropa cotidiana lavable, podés consultar el <Link href="/servicios/valet-de-ropa">valet de ropa</Link>; informanos qué prenda te preocupa antes de incluirla en la bolsa.</p>
 
-    <LocalCta service="valet" />
+    <LocalCta service="valet" message={whatsapp}>Si estás en Mar del Plata y una prenda ya destiñó sobre otra, no la vuelvas a lavar ni la seques: el calor fija la transferencia. Traela a Gascón 2189 o mandanos una foto por WhatsApp; revisamos fibra, color y estado y te decimos qué se puede hacer, incluido un <Link className="link" href="/servicios/tenido-de-prendas">teñido de prendas en Mar del Plata</Link> si conviene emparejar el color.</LocalCta>
 
     <h2>Preguntas frecuentes</h2>{faqs.map(f=><div key={f.question}><h3>{f.question}</h3><p>{f.answer}</p></div>)}
     <section className="article-sources"><strong>Fuentes técnicas consultadas</strong><p><a href="https://www.cleaninginstitute.org/cleaning-tips/clothes/laundry-basics" target="_blank" rel="noreferrer">American Cleaning Institute: fundamentos del lavado</a>, <a href="https://www.cleaninginstitute.org/cleaning-tips/clothes/laundering-problems-solutions" target="_blank" rel="noreferrer">ACI: problemas de lavado y transferencia de color</a> y <a href="https://www.ginetex.net/gb/labelling/care-symbols.asp" target="_blank" rel="noreferrer">GINETEX: símbolos de cuidado textil</a>.</p></section>

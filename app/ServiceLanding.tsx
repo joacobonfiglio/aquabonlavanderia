@@ -7,6 +7,7 @@ import SiteFooter from "./SiteFooter";
 import WhatsAppLink from "./WhatsAppLink";
 import ChatPreview from "./ChatPreview";
 import Faq from "./Faq";
+import ServiceFacts from "./ServiceFacts";
 import JsonLd from "./JsonLd";
 import Img from "./Img";
 import { Clothesline, GuideCards, PageHero, Process, Ribbon, type Step } from "./Blocks";
@@ -91,6 +92,9 @@ export default function ServiceLanding({ data, design }: { data: LandingData; de
         </>}
       />
       <Ribbon words={words} />
+
+      {/* Respuesta citable y datos fijos: primer bloque después del hero (SEO local y AEO del 20/12/2026). */}
+      {copy ? <ServiceFacts data={{ path: data.path, heading: copy.headings.datos, answer: copy.answer, message: data.message }} /> : null}
 
       {data.path === "/servicios/retiro-y-entrega-de-ropa" ? <section className="p-sec p-sec--espuma" id="zonas" aria-labelledby="zonas-titulo">
         <div className="wrap">

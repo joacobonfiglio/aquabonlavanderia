@@ -9,8 +9,8 @@ import { businessLinks, services } from "./site";
 // día y la franja se coordinan por WhatsApp, y ninguna promete un recorrido fijo.
 // TODO(joaco): las tres fotos propias de cada barrio (el alt deseado está en `pendingAlt` de
 // cada slot). Mientras tanto cada slot usa una imagen del banco con su alt real.
-// `noDryCleaning` saca la palabra "tintorería" del title, el H1 y los H2 de un barrio
-// (Constitución: Tintorería Constitución es cliente de Traka en esa zona).
+// El 20/12/2026 se quitó la restricción `noDryCleaning`, que sacaba "tintorería" de la página de
+// Constitución. Ya no hay barrios con servicios restringidos: los once ofrecen los 14 servicios.
 
 // ---------------------------------------------------------------------------
 // Catálogo de los 14 servicios que se enlazan desde cada barrio: los 11 de `services`
@@ -75,7 +75,6 @@ export type Neighborhood = {
   nearby: readonly string[];
   zonePath?: string;     // landing de zona que agrupa al barrio (null mientras no exista)
   guides: readonly string[];
-  noDryCleaning?: boolean;
 };
 
 const local = (pendingAlt: string): NeighborhoodPhoto => ({ src: "/service-still-v2.webp", alt: "Ropa cotidiana doblada y preparada para retirar", pendingAlt });
@@ -362,14 +361,14 @@ export const neighborhoods: Record<string, Neighborhood> = {
   "lavanderia-constitucion-mar-del-plata": {
     name: "Constitución", inName: "Constitución",
     title: "Lavandería en Constitución con retiro a domicilio | Aquabon",
-    description: "Lavandería en Constitución, zona norte: valet, acolchados y zapatillas, con retiro y entrega. Aquabon, Gascón 2189. Consultá por WhatsApp.",
+    description: "Lavandería y tintorería en Constitución, zona norte: valet, acolchados y prendas especiales, con retiro y entrega. Aquabon, Gascón 2189.",
     h1: "Lavandería en Constitución",
     lead: "Constitución es la avenida comercial de la zona norte y, a los costados, calles tranquilas de casas con jardín a pocas cuadras del mar. No hace falta que cruces la ciudad con la bolsa: retiramos y entregamos en la zona.",
     cards: [
       { href: "/servicios/valet-de-ropa", copy: "La ropa de la semana de la familia, lavada, seca y doblada sin moverte de casa." },
       { href: "/servicios/lavado-de-acolchados", copy: "Acolchados y frazadas en cada cambio de estación, con retiro a domicilio." },
       { href: "/servicios/lavado-de-zapatillas", copy: "Zapatillas blancas, de tela y de running, limpias según su material." },
-      { href: "/servicios/lavado-de-camperas-y-tapados", copy: "Camperas y abrigos al final del invierno, para guardarlos limpios." },
+      { href: "/servicios/tintoreria", copy: "Sacos, vestidos y tapados: los revisamos y, si necesitan limpieza en seco, la coordinamos nosotros." },
     ],
     pickup: "Retiramos en la zona de la avenida Constitución y sus calles laterales, alrededor de la Plaza Urquiza y hacia la costa. Coordinamos un día de la semana para la zona norte.",
     why: "Sobre la avenida se arma el polo comercial de la zona norte, con el Paseo de Compras Alto Constitución, y alrededor hay barrio residencial de casas con jardín, a unas siete cuadras del mar. Muchas familias de acá no tienen tiempo de ir al centro: por eso el retiro a domicilio es lo que más nos piden.",
@@ -378,6 +377,7 @@ export const neighborhoods: Record<string, Neighborhood> = {
       { question: "¿Lavan zapatillas de running?", answer: "Sí. Revisamos el material de cada par: los tejidos técnicos no se tratan igual que el cuero o la lona." },
       { question: "Tengo poca ropa por semana, ¿me conviene el retiro?", answer: "Si juntás la ropa de una o dos semanas con algún acolchado, el retiro te rinde más. Te ayudamos a armar el pedido." },
       { question: "¿Puedo mandar ropa, acolchados y zapatillas juntos?", answer: "Sí, se coordinan en un mismo retiro aunque cada cosa lleve su proceso." },
+      { question: "¿Reciben prendas de tintorería en la zona?", answer: "Sí. Un saco, un vestido o un tapado se suman al mismo retiro que el resto de la ropa. Los revisamos y, si necesitan limpieza en seco, coordinamos el tratamiento y te avisamos cuando vuelve." },
     ],
     photos: [
       { src: "/blog/revisar-zapatillas-antes-lavar.webp", alt: "Revisión de materiales y uniones de dos zapatillas antes de limpiarlas", pendingAlt: "Par de zapatillas de running limpias junto a su caja o bolsa" },
@@ -385,8 +385,7 @@ export const neighborhoods: Record<string, Neighborhood> = {
       local("Acolchados doblados en el interior del local"),
     ],
     nearby: ["lavanderia-parque-luro-mar-del-plata", "lavanderia-la-perla-mar-del-plata", "lavanderia-centro-mar-del-plata"],
-    guides: ["se-pueden-lavar-zapatillas-en-el-lavarropas", "como-secar-ropa-dentro-de-casa", "como-secar-zapatillas-sin-deformarlas"],
-    noDryCleaning: true,
+    guides: ["se-pueden-lavar-zapatillas-en-el-lavarropas", "como-secar-ropa-dentro-de-casa", "que-prendas-conviene-llevar-a-la-tintoreria"],
   },
 
   // ------------------------------------------------------------ Parque Luro

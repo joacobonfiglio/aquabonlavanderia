@@ -65,7 +65,7 @@ export default function NeighborhoodLanding({ slug }: { slug: NeighborhoodSlug }
           <WhatsAppLink className="btn btn--azul btn--xl" message={pickup} ubicacion="hero" data-primary-cta=""><WhatsAppIcon />Pedir retiro en {n.name}</WhatsAppLink>
           <a className="btn btn--outline-light btn--xl" href="#servicios">Ver servicios</a>
         </>} />
-      <Ribbon words={["Ropa de la semana", "Acolchados", n.noDryCleaning ? "Zapatillas" : "Tintorería", n.name]} />
+      <Ribbon words={["Ropa de la semana", "Acolchados", "Tintorería", n.name]} />
 
       <section className="p-sec" id="servicios" aria-labelledby="zona-servicios">
         <div className="wrap">

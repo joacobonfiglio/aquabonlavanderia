@@ -694,3 +694,27 @@ html[data-consent="pending"] .consent {
 }
 .local-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .local-actions .btn { white-space: normal; }
+
+/* ---------------------------------------------------------------------------
+   Respuesta citable y datos fijos de las páginas de servicio
+   (estrategia SEO local y AEO del 20/12/2026, app/ServiceFacts.tsx).
+   --------------------------------------------------------------------------- */
+.svc-facts { padding-bottom: clamp(32px, 5vw, 56px); }
+/* El H2 de este bloque suele ser largo ("… horario, retiro y cómo pedir"): se achica respecto del
+   H2 grande de las secciones narrativas para que no tape la respuesta, que es lo que se cita. */
+.svc-facts .h-head { margin-bottom: 0; }
+.svc-facts .h-head h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); line-height: 1.12; }
+.svc-facts__answer { font-size: clamp(1.05rem, 2.1vw, 1.22rem); line-height: 1.6; color: var(--marino); max-width: 68ch; margin-top: 18px; }
+.svc-facts__list { display: grid; gap: 0; margin: 28px 0 0; padding: 0; border: 1px solid var(--linea); border-radius: 18px; background: #f6f8fc; overflow: hidden; }
+.svc-facts__list > div { display: grid; gap: 4px; padding: 16px 18px; border-top: 1px solid var(--linea); }
+.svc-facts__list > div:first-child { border-top: 0; }
+.svc-facts__list dt { font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta); font-weight: 700; }
+.svc-facts__list dd { margin: 0; color: var(--marino); line-height: 1.5; overflow-wrap: anywhere; }
+.svc-facts__list a { color: var(--azul); font-weight: 600; }
+.svc-facts__cta { margin-top: 24px; }
+@media (min-width: 860px) {
+  .svc-facts__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .svc-facts__list > div { border-top: 1px solid var(--linea); }
+  .svc-facts__list > div:nth-child(-n+2) { border-top: 0; }
+  .svc-facts__list > div:nth-child(even) { border-left: 1px solid var(--linea); }
+}

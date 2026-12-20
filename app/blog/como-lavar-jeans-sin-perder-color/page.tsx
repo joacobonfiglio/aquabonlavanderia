@@ -9,6 +9,9 @@ const illustration = guide("como-lavar-jeans-sin-perder-color");
 const title="Cómo lavar jeans sin que pierdan color";
 const description="Una rutina práctica para cuidar jeans azules, negros o con elastano: etiqueta, lavado del revés, poca fricción y secado sin calor innecesario.";
 const path="/blog/como-lavar-jeans-sin-perder-color";
+// Bloque local propio de esta guía (estrategia SEO local y AEO del 20/12/2026): en lugar del texto
+// genérico del servicio, deriva al servicio con el caso concreto del tema y su mensaje de WhatsApp.
+const whatsapp = "Hola Aquabon, quería consultar por el lavado de jeans sin que pierdan color. Les mando una foto de la prenda y de la etiqueta.";
 const faqs=[
   {question:"¿Hay que lavar los jeans del revés?",answer:"Sí, cuando la etiqueta admite lavado en máquina. Darlos vuelta reduce el roce directo sobre la cara visible. Cerrá cierre y botón, vaciá los bolsillos y lavalos con colores similares."},
   {question:"¿A qué temperatura se lavan los jeans?",answer:"Usá la temperatura indicada en la etiqueta. Para denim oscuro, el agua fría suele ayudar a reducir la pérdida de color y el encogimiento, pero no reemplaza las instrucciones específicas de la prenda."},
@@ -91,7 +94,7 @@ export default function Page(){
     <p>No hay un número válido para todos. Considerá uso, sudor, suciedad, olor, manchas, contacto con superficies y la recomendación del fabricante. Entre usos, airealos en un lugar ventilado. Si hay una mancha, tratala pronto con un producto compatible en lugar de dejar que envejezca.</p>
     <p>Para ropa cotidiana que admite lavado, Aquabon ofrece <Link href="/servicios/valet-de-ropa">valet de ropa en Mar del Plata</Link>: lavado, secado y doblado, con recepción en Gascón 2189. Informanos si el jean es nuevo, pierde color, tiene elastano o necesita una atención particular; proceso, precio y plazo se confirman al recibir el pedido.</p>
 
-    <LocalCta service="valet" />
+    <LocalCta service="valet" message={whatsapp}>Si estás en Mar del Plata, el jean es de lo que más entra en la bolsa de la semana: lo separamos por color, lo damos vuelta y lo lavamos con el programa que pide la etiqueta, sin el sol fuerte de la tarde ni el secado de más, que son los que le comen el azul. Si ya perdió color, miramos la fibra y te decimos hasta dónde se puede recuperar con un <Link className="link" href="/servicios/tenido-de-prendas">teñido de prendas en Mar del Plata</Link>.</LocalCta>
 
     <h2>Preguntas frecuentes</h2>{faqs.map(f=><div key={f.question}><h3>{f.question}</h3><p>{f.answer}</p></div>)}
     <section className="article-sources"><strong>Fuentes técnicas consultadas</strong><p><a href="https://help.levi.com/hc/en-us/articles/15463553339917-Denim-care-and-washing" target="_blank" rel="noreferrer">Levi’s: cuidado y lavado del denim</a>, <a href="https://www.cleaninginstitute.org/cleaning-tips/clothes/fabric-care/keep-dark-clothes-fading" target="_blank" rel="noreferrer">American Cleaning Institute: cuidado de ropa oscura</a> y <a href="https://www.ginetex.net/gb/labelling/care-symbols.asp" target="_blank" rel="noreferrer">GINETEX: símbolos de cuidado textil</a>.</p></section>

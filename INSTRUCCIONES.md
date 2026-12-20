@@ -5,7 +5,7 @@ Este es el documento de referencia de la web de Aquabon: identidad del negocio, 
 - **Responsable del proyecto:** Joaco.
 - **Diseño y desarrollo:** Traka (https://trakadigital.com).
 - **Producción:** https://www.aquabonlavanderia.com (Vercel, se publica desde `main`).
-- **Última actualización de este manual:** 19/12/2026.
+- **Última actualización de este manual:** 20/12/2026.
 
 **Regla para mantener este manual:** si cambia un dato del negocio, una regla o una decisión, se actualiza este archivo en el mismo PR que hace el cambio, y se suma una línea en el [historial de decisiones](#12-historial-de-decisiones).
 
@@ -164,7 +164,7 @@ Empiezan con "Hola Aquabon,". En servicios y empresas piden lo que necesitamos p
 
 **Una intención por URL.** Mapa vigente desde el 07/11/2026 (sobre Search Console, 13/09 a 07/11): la home va por "lavandería **y tintorería** en Mar del Plata" y por la marca; `/lavanderia-mar-del-plata` se queda con "lavandería mar del plata", porque Google ya la prefiere (1.023 impresiones contra 483 de la home). Los dos titles y los dos H1 tienen que ser distintos. Nunca crear otra página que compita por lo mismo: se mejora la que ya existe.
 
-Desde el 12/12/2026 se suman dos intenciones de zona: `/servicios/tintoreria` va por "tintorería mar del plata" con foco en el centro (title y H1 "Tintorería en el centro de Mar del Plata") y `/lavanderia-zona-sur-mar-del-plata` por "lavandería zona sur mar del plata", "lavadero zona sur" y "tintorería zona sur". La landing de zona sur **no** compite por "lavandería mar del plata".
+Desde el 12/12/2026 se suman dos intenciones de zona: `/servicios/tintoreria` va por "tintorería mar del plata" con foco en el centro (desde el 20/12/2026 el title es "Tintorería en Mar del Plata, a 3 cuadras de Colón | Aquabon", con la referencia del local; el H1 sigue siendo "Tintorería en el centro de Mar del Plata") y `/lavanderia-zona-sur-mar-del-plata` por "lavandería zona sur mar del plata", "lavadero zona sur" y "tintorería zona sur". La landing de zona sur **no** compite por "lavandería mar del plata".
 
 **Una sola página por servicio.** Los servicios no se duplican por barrio. Las páginas de barrio son de lavandería; si hace falta cubrir un barrio para un servicio, va como H2 dentro de la página del servicio (así se resolvió el Centro en `/servicios/tintoreria`).
 
@@ -190,8 +190,10 @@ Desde el 12/12/2026 se suman dos intenciones de zona: `/servicios/tintoreria` va
 | `app/LocalLanding.tsx` | Metadatos y migas de los barrios (se arman desde `neighborhoods.ts`) y textos del índice de zonas |
 | `app/MobileCtaBar.tsx` | Barra fija inferior del celular en las páginas de barrio |
 | `app/seo-descriptions.ts` | Meta descriptions específicas por ruta |
+| `app/ServiceFacts.tsx` | Respuesta citable y bloque de datos fijos de las páginas de servicio |
 | `app/ga.ts` | Ruta → parámetro `servicio` de GA4. Tienen que estar los once barrios, `/lavanderia-mar-del-plata` y la zona sur: lo verifica `tests/content-registry.test.mjs` |
-| `app/sitemap.ts` | Fecha de última modificación por ruta (`dates`) |
+| `app/updated.ts` | **Fecha de última modificación por ruta.** Fuente única del `lastModified` del sitemap, de la fecha visible "Actualizado el …" de las páginas de servicio y de la fecha "Actualizada el …" y el `dateModified` de las guías |
+| `app/sitemap.ts` | Arma el sitemap; las fechas las toma de `app/updated.ts` |
 | `app/Reviews.tsx` | Reseñas reales (vacío hasta tenerlas; el bloque no se muestra) |
 
 **Imágenes de guías:** `image` y `alt` de `app/guides.ts` son la fuente única para portada, tarjetas y Open Graph; las páginas los consultan con `guide(slug)`. El `alt` describe lo visible y menciona el tema de forma natural. Las ilustraciones generadas no representan casos reales del local.
@@ -226,11 +228,14 @@ Si `scripts/*.sh` da "Permission denied": `bash scripts/sites-env.sh -- bash scr
 - **Enlaces internos:** cada guía enlaza al menos un servicio y dos guías, y algún servicio o guía existente enlaza a la nueva.
 - Las guías apuntan a búsquedas con intención local o de contratar (precio, temporada, Mar del Plata, alquileres), no solo a dudas generales donde compiten diarios nacionales.
 - **Páginas de servicio:** H2 propios con las palabras que se buscan para ese servicio, mínimo 800 palabras de contenido propio (sin navegación, soga de servicios, tarjetas de guías ni footer) y los bloques compartidos siempre después del contenido propio. Los H2 y el texto largo van en `app/service-copy.ts`.
+- **Respuesta citable y datos fijos** (estrategia SEO local y AEO del 20/12/2026, `app/ServiceFacts.tsx`): justo después del hero, las once páginas de servicio llevan un H2 propio (campo `datos` de `headings`), una respuesta de **tres oraciones** con qué hacemos, dónde (calle, esquina y referencia), horario, retiro y cómo pedir, y una lista de datos fijos: dónde (con "Cómo llegar"), horario, retiro y entrega, importe y plazo, WhatsApp y fecha de actualización. La primera oración es propia de cada servicio (campo `answer` de `app/service-copy.ts`); el resto lo arma el componente desde `app/site.ts`, así que un dato del negocio se cambia en un solo lugar.
+- **No se publica un dato que no esté confirmado.** El plazo habitual ("listo en X días hábiles") y los medios de pago no están en ningún registro del repo: hasta que Joaco los confirme, esas filas **no se muestran** y queda el `TODO(joaco)` en `app/ServiceFacts.tsx`. Lo que sí decimos es lo que realmente pasa: importe y plazo se confirman por WhatsApp antes de que la persona deje la ropa.
+- **Fecha visible de actualización.** Las páginas de servicio la muestran en los datos fijos y las guías en la línea de metadatos ("Actualizada el …"), siempre desde `app/updated.ts` y siempre con un `<time datetime="">`. Si una ruta no figura en el mapa, no se muestra fecha: no se inventa.
 - **Páginas de barrio** (estructura del 19/12/2026): al menos un 60% de contenido propio; no basta con cambiar el nombre del barrio. Title `Lavandería en {Barrio} con retiro a domicilio | Aquabon` (el Centro conserva `Lavandería en el centro de Mar del Plata | Aquabon`), H1 `Lavandería en {Barrio}`, bajada con referencias reales del barrio, H2 `Qué lavamos en {Barrio}` con cuatro servicios y un CTA por tarjeta, H3 `Más servicios en {Barrio}` con los otros diez enlazados, H2 `Retiro y entrega en {Barrio}` con calles reales y franja de CTA, H2 `Por qué en {Barrio} nos piden esto`, H2 `Cómo funciona`, H2 `Preguntas frecuentes de {Barrio}` con tres o cuatro propias, el bloque del local, tres barrios vecinos y `areaServed` del barrio en el schema.
 - **Guías del blog:** vocabulario argentino (lavarropas, lavandina, campera, remera, acolchado, jean), contexto local de Mar del Plata en la intro y en un H2 (humedad, salitre, arena en verano, temporada de alquileres, secado en departamentos sin balcón), un enlace al servicio dentro del primer tercio con un anchor que incluya "en Mar del Plata", y el bloque `<LocalCta>` antes de las preguntas frecuentes. `Article` con `spatialCoverage` y `about`.
 - **Barrios vecinos:** cada barrio enlaza a los tres que indica su entrada en `app/neighborhoods.ts` (lista del ticket del 19/12/2026) y a `/lavanderia-mar-del-plata`. Playa Grande, Stella Maris, Los Troncos y Punta Mogotes enlazan además a `/lavanderia-zona-sur-mar-del-plata`. Desde el 19/12/2026 La Perla, Constitución y Parque Luro se tratan como zona norte y se enlazan entre sí: es la excepción a la regla del 12/12/2026, que pedía que los barrios del centro enlazaran solo a barrios del centro y del sur. **`/lavanderia-zona-norte-mar-del-plata` todavía no existe y no se enlaza** hasta que Joaco apruebe su ticket.
 - **Todos los barrios enlazan a los 14 servicios**: los 4 destacados, con tarjeta y CTA propio, y los otros 10 en la lista `Más servicios en {Barrio}`.
-- **Constitución:** Tintorería Constitución es cliente de Traka en ese barrio. La página de Aquabon no usa "tintorería" en el title, el H1 ni los H2 (`noDryCleaning` en `app/neighborhoods.ts`); se enfoca en lavandería, acolchados, valet y zapatillas.
+- **Constitución:** desde el 20/12/2026 la página ofrece tintorería como los otros diez barrios (decisión de Joaco; se eliminó el campo `noDryCleaning` de `app/neighborhoods.ts`, que hasta entonces sacaba la palabra del title, el H1 y los H2). Sigue en pie la regla general: **ningún enlace ni texto de tintoreriaconstitucion.com**, que es cliente de Traka en ese barrio, y nunca se la nombra.
 
 ---
 
@@ -296,6 +301,11 @@ El paso a paso completo está en el skill `.claude/skills/publicar-contenido/SKI
 
 | Fecha | Decisión |
 |---|---|
+| 20/12/2026 | **Respuesta citable y datos fijos en las once páginas de servicio** (estrategia SEO local y AEO). Después del hero, un H2 propio, tres oraciones con qué, dónde, horario, retiro y cómo pedir, y una lista con dirección, horario, zonas de retiro, importe y plazo, WhatsApp y fecha de actualización. Nuevo componente `app/ServiceFacts.tsx` y campo `answer` en `app/service-copy.ts`. Detalle en `docs/seo-2026-12.md`. |
+| 20/12/2026 | **Title de `/servicios/tintoreria` con beneficio y zona:** "Tintorería en Mar del Plata, a 3 cuadras de Colón \| Aquabon" (59 caracteres). La meta pasa a nombrar el retiro a domicilio y la bajada suma horario, retiro y cómo pedir. El H1 no cambia. |
+| 20/12/2026 | **Constitución ofrece tintorería.** Se levanta la restricción `noDryCleaning`, que se elimina del código: ya no hay barrios con servicios restringidos. La cuarta tarjeta de la zona pasa de camperas (que sigue enlazada en "Más servicios") a tintorería, con su propia pregunta frecuente. Sigue vigente no nombrar ni enlazar a tintoreriaconstitucion.com. |
+| 20/12/2026 | **Fecha visible de actualización** en las páginas de servicio y en las guías, desde una fuente única nueva, `app/updated.ts`, que también alimenta el `lastModified` del sitemap y el `dateModified` de las guías. Antes las fechas vivían dentro de `app/sitemap.ts` y la de las guías se pasaba a mano por página. |
+| 20/12/2026 | **Bloque local propio en las guías con más impresiones.** Jeans, destiñe, encogimiento y detergente pasaron del bloque genérico (`<LocalCta service="valet" />`) a uno escrito para el tema, con su mensaje de WhatsApp. Mate y manchas difíciles ya lo tenían. El bloque local de todas las guías suma el horario del local. |
 | 19/12/2026 | **Reescritura de las once páginas de barrio** (ticket de Joaco). Una sola plantilla (`NeighborhoodLanding`, se borró `CentroLanding`), cuatro servicios destacados con un CTA de WhatsApp por tarjeta, los otros diez enlazados, retiro con calles reales y franja de CTA, "por qué nos piden esto", el bloque del local con «casi Entre Ríos» y barra fija en el celular en lugar del botón flotante. Detalle en `docs/seo-2026-12.md`. |
 | 19/12/2026 | **Mensajes de WhatsApp de barrio sin `__`:** cortos y cerrados, uno por servicio. El único abierto es el de retiro, que termina en "Mi dirección es: ". |
 | 19/12/2026 | **`hasOfferCatalog` con los 14 servicios** en el `DryCleaningOrLaundry` global, y `hasOfferCatalog` con los 4 servicios de la zona en el `Service` de cada barrio. |
@@ -365,7 +375,9 @@ El paso a paso completo está en el skill `.claude/skills/publicar-contenido/SKI
 | Landings posibles, solo con confirmación: barrios con retiro confirmado, vestido de novia, sábanas y toallas sueltas, otros servicios que se hagan | Joaco confirma | Ver skill `publicar-contenido` |
 | `dateModified` real: `ArticleLayout` ya acepta `updated`; falta pasarlo en cada guía al revisarla | Desarrollo | `app/blog/*/page.tsx` |
 | **Verificar indexación en Search Console** (Inspección de URL) de las páginas de servicio sin impresiones y solicitar indexación de las 8 URLs nuevas | Joaco | Search Console |
-| **Plazos habituales por servicio** ("listo en X días hábiles"). Sin confirmar no se publica ninguno | Joaco confirma | `app/service-copy.ts` (`TODO(joaco)`) |
+| **Plazos habituales por servicio** ("listo en X días hábiles"). Sin confirmar no se publica ninguno. Es el dato que más piden los asistentes de IA y el que falta en el bloque de datos fijos | Joaco confirma | `app/service-copy.ts` y `app/ServiceFacts.tsx` (`TODO(joaco)`) |
+| **Medios de pago aceptados.** No figuran en ningún registro del repo, así que la fila no se muestra en el bloque de datos fijos | Joaco confirma | `app/ServiceFacts.tsx` (`TODO(joaco)`) |
+| **Exportación de Search Console para confirmar las guías con más impresiones.** Las seis que se reescribieron el 20/12 salen de las que documenta `docs/seo-2026-12.md` (mate, jeans, destiñe, detergente), de encogimiento y de manchas difíciles; el ranking exacto no se pudo verificar desde el repositorio | Joaco | Search Console |
 | **Reseñas reales por servicio** (1 o 2 en cada página de servicio, además del bloque general) | Joaco las comparte | `app/Reviews.tsx` y `app/service-copy.ts` |
 | Cargar "Lavado de acolchados" como servicio en el perfil de Google Business, con el enlace a su URL | Joaco | Google Business |
 | Redirigir con 301 o dar de baja el subdominio viejo `aquabon-lavanderia.canellaenrama.chatgpt.site` | Joaco | Fuera de este repo |
